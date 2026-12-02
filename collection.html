@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>THELB | Collection</title>
+
+    <link rel="stylesheet" href="CSS/style.css" />
+    <link rel="stylesheet" href="CSS/collection.css" />
+
+    <script src="JS/collection.js" defer></script>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header>
+      <nav>
+        <a href="index.html" class="logo">THELB</a>
+
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="collection.html">Collection</a></li>
+          <li><a href="design.html">Design Studio</a></li>
+          <li><a href="designers.html">Designers</a></li>
+        </ul>
+
+        <div class="nav-account">
+          <a href="login.html">Login</a>
+          <a href="register.html">Sign Up</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- COLLECTION HERO -->
+      <section class="collection-hero">
+        <p>THE THELB EDIT</p>
+
+        <h1>Our Collection</h1>
+
+        <span>
+          Discover carefully selected pieces that bring character, comfort and
+          timeless style into your home.
+        </span>
+      </section>
+
+      <!-- PRODUCT CATALOG -->
+      <section class="catalog">
+        <div class="catalog-heading">
+          <div>
+            <p>EXPLORE OUR SELECTION</p>
+            <h2>Find Your Perfect Piece</h2>
+          </div>
+
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search products..."
+              aria-label="Search products"
+            />
+          </div>
+        </div>
+
+        <!-- CATEGORY FILTERS -->
+        <div class="filter-bar">
+          <div class="category-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+
+            <button class="filter-btn" data-filter="sofas">Sofas</button>
+
+            <button class="filter-btn" data-filter="chairs">Chairs</button>
+
+            <button class="filter-btn" data-filter="tables">Tables</button>
+
+            <button class="filter-btn" data-filter="lighting">Lighting</button>
+
+            <button class="filter-btn" data-filter="decor">Decor</button>
+          </div>
+
+          <button class="favorites-filter" id="favoritesFilter">
+            ♡ Favorites (<span id="favoritesCount">0</span>)
+          </button>
+        </div>
+
+        <!-- PRODUCTS -->
+        <div class="product-grid" id="productGrid">
+          <!-- SOFA -->
+          <article class="product-card" data-category="sofas">
+            <div class="product-image">
+              <img
+                src="images/furniture/oslo-sofa.jpg"
+                alt="Modern beige sofa"
+              />
+
+              <button class="favorite-btn" aria-label="Add sofa to favorites">
+                ♡
+              </button>
+            </div>
+
+            <div class="product-info">
+              <p>SOFAS</p>
+              <h3>The Oslo Sofa</h3>
+              <span>€1,450</span>
+            </div>
+          </article>
+
+          <!-- CHAIR -->
+          <article class="product-card" data-category="chairs">
+            <div class="product-image">
+              <img
+                src="images/furniture/forma-chair.jpg"
+                alt="Minimalist wooden chair"
+              />
+
+              <button class="favorite-btn" aria-label="Add chair to favorites">
+                ♡
+              </button>
+            </div>
+
+            <div class="product-info">
+              <p>CHAIRS</p>
+              <h3>Forma Lounge Chair</h3>
+              <span>€680</span>
+            </div>
+          </article>
+
+          <!-- TABLE -->
+          <article class="product-card" data-category="tables">
+            <div class="product-image">
+              <img
+                src="images/furniture/coffee-table.jpg"
+                alt="Contemporary wooden table"
+              />
+
+              <button class="favorite-btn" aria-label="Add table to favorites">
+                ♡
+              </button>
+            </div>
+
+            <div class="product-info">
+              <p>TABLES</p>
+              <h3>Atelier Coffee Table</h3>
+              <span>€520</span>
+            </div>
+          </article>
+
+          <!-- LIGHTING -->
+          <article class="product-card" data-category="lighting">
+            <div class="product-image">
+              <img
+                src="images/furniture/lighting.jpg"
+                alt="Modern decorative floor lamp"
+              />
+
+              <button class="favorite-btn" aria-label="Add lamp to favorites">
+                ♡
+              </button>
+            </div>
+
+            <div class="product-info">
+              <p>LIGHTING</p>
+              <h3>Arc Floor Lamp</h3>
+              <span>€290</span>
+            </div>
+          </article>
+
+          <!-- DECOR -->
+          <article class="product-card" data-category="decor">
+            <div class="product-image">
+              <img
+                src="images/furniture/ceramic-vase.jpg"
+                alt="Minimalist ceramic vase"
+              />
+
+              <button class="favorite-btn" aria-label="Add vase to favorites">
+                ♡
+              </button>
+            </div>
+
+            <div class="product-info">
+              <p>DECOR</p>
+              <h3>Organic Ceramic Vase</h3>
+              <span>€95</span>
+            </div>
+          </article>
+
+          <!-- ACCENT CHAIR -->
+          <article class="product-card" data-category="chairs">
+            <div class="product-image">
+              <img
+                src="images/furniture/accent-chair.jpg"
+                alt="Contemporary accent chair"
+              />
+
+              <button
+                class="favorite-btn"
+                aria-label="Add accent chair to favorites"
+              >
+                ♡
+              </button>
+            </div>
+
+            <div class="product-info">
+              <p>CHAIRS</p>
+              <h3>Curve Accent Chair</h3>
+              <span>€740</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="no-results" id="noResults">
+          No products found. Try another search.
+        </p>
+      </section>
+
+      <!-- CALL TO ACTION -->
+      <section class="collection-cta">
+        <p>MAKE IT YOURS</p>
+
+        <h2>Every room starts with an idea.</h2>
+
+        <a href="design.html" class="btn-primary"> Design Your Space </a>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>THELB — The Essence of Living</p>
+      <p>© 2026 THELB. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
