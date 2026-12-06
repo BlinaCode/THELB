@@ -2,6 +2,10 @@
    THELB COLLECTION
 ================================= */
 
+/* =================================
+   PRODUCT DATA
+================================= */
+
 const products = [
   {
     id: "novaro-sofa",
@@ -155,6 +159,7 @@ const products = [
 const productGrid = document.getElementById("productGrid");
 const searchInput = document.getElementById("searchInput");
 const filterButtons = document.querySelectorAll(".filter-btn");
+
 const favoritesFilter = document.getElementById("favoritesFilter");
 const favoritesCount = document.getElementById("favoritesCount");
 const noResults = document.getElementById("noResults");
@@ -178,6 +183,7 @@ const modalFavorite = document.getElementById("modalFavorite");
 let currentFilter = "all";
 let showFavoritesOnly = false;
 let activeProduct = null;
+let previousFocus = null;
 
 const favorites = new Set();
 
@@ -229,7 +235,10 @@ function renderProducts() {
             <h3>${product.name}</h3>
             <span>${product.price}</span>
 
-            <button class="product-details-trigger" data-details="${product.id}">
+            <button
+              class="product-details-trigger"
+              data-details="${product.id}"
+            >
               View Details
             </button>
           </div>
@@ -269,15 +278,17 @@ function toggleFavorite(productId) {
    PRODUCT DETAILS MODAL
 ================================= */
 
-function openProductModal(productId) {
+function openProductModal(productId, trigger) {
   const product = products.find((item) => item.id === productId);
 
   if (!product) return;
 
   activeProduct = product;
+  previousFocus = trigger;
 
   modalImage.src = product.image;
   modalImage.alt = product.name;
+
   modalCategory.textContent = product.category.toUpperCase();
   modalTitle.textContent = product.name;
   modalPrice.textContent = product.price;
@@ -289,6 +300,7 @@ function openProductModal(productId) {
 
   productModal.classList.add("show");
   productModal.setAttribute("aria-hidden", "false");
+
   document.body.classList.add("modal-open");
 
   closeModal.focus();
@@ -309,12 +321,19 @@ function updateModalFavorite() {
 function hideProductModal() {
   productModal.classList.remove("show");
   productModal.setAttribute("aria-hidden", "true");
+
   document.body.classList.remove("modal-open");
+
   activeProduct = null;
+
+  if (previousFocus) {
+    previousFocus.focus();
+    previousFocus = null;
+  }
 }
 
 /* =================================
-   EVENT LISTENERS
+   PRODUCT GRID EVENTS
 ================================= */
 
 productGrid.addEventListener("click", (event) => {
@@ -327,22 +346,37 @@ productGrid.addEventListener("click", (event) => {
   }
 
   if (detailsButton) {
-    openProductModal(detailsButton.dataset.details);
+    openProductModal(detailsButton.dataset.details, detailsButton);
   }
 });
 
+/* =================================
+   CATEGORY FILTERS
+================================= */
+
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    filterButtons.forEach((item) => item.classList.remove("active"));
+    filterButtons.forEach((item) => {
+      item.classList.remove("active");
+    });
 
     button.classList.add("active");
+
     currentFilter = button.dataset.filter;
 
     renderProducts();
   });
 });
 
+/* =================================
+   SEARCH
+================================= */
+
 searchInput.addEventListener("input", renderProducts);
+
+/* =================================
+   FAVORITES FILTER
+================================= */
 
 favoritesFilter.addEventListener("click", () => {
   showFavoritesOnly = !showFavoritesOnly;
@@ -351,6 +385,10 @@ favoritesFilter.addEventListener("click", () => {
 
   renderProducts();
 });
+
+/* =================================
+   MODAL EVENTS
+================================= */
 
 modalFavorite.addEventListener("click", () => {
   if (!activeProduct) return;

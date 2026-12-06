@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>THELB | Collection</title>
 
     <link rel="stylesheet" href="CSS/style.css" />
@@ -31,6 +32,7 @@
     </header>
 
     <main>
+      <!-- COLLECTION HERO -->
       <section class="collection-hero">
         <p>THE THELB EDIT</p>
         <h1>Our Collection</h1>
@@ -40,6 +42,7 @@
         </span>
       </section>
 
+      <!-- PRODUCT CATALOG -->
       <section class="catalog">
         <div class="catalog-heading">
           <div>
@@ -57,6 +60,7 @@
           </div>
         </div>
 
+        <!-- FILTERS -->
         <div class="filter-bar">
           <div class="category-filters">
             <button class="filter-btn active" data-filter="all">All</button>
@@ -72,6 +76,7 @@
           </button>
         </div>
 
+        <!-- DYNAMIC PRODUCT GRID -->
         <div class="product-grid" id="productGrid"></div>
 
         <p class="no-results" id="noResults" hidden>
@@ -79,6 +84,55 @@
         </p>
       </section>
 
+      <!-- PRODUCT DETAILS MODAL -->
+      <div class="product-modal" id="productModal" aria-hidden="true">
+        <div
+          class="product-modal-content"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modalTitle"
+        >
+          <button
+            class="modal-close"
+            id="closeModal"
+            aria-label="Close product details"
+          >
+            &times;
+          </button>
+
+          <div class="modal-image">
+            <img src="" alt="" id="modalImage" />
+          </div>
+
+          <div class="modal-info">
+            <p id="modalCategory"></p>
+
+            <h2 id="modalTitle"></h2>
+
+            <span class="modal-price" id="modalPrice"></span>
+
+            <p class="modal-description" id="modalDescription"></p>
+
+            <div class="modal-specifications">
+              <div>
+                <span>Material</span>
+                <p id="modalMaterial"></p>
+              </div>
+
+              <div>
+                <span>Dimensions</span>
+                <p id="modalDimensions"></p>
+              </div>
+            </div>
+
+            <button class="modal-favorite" id="modalFavorite">
+              ♡ Add to Favorites
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CALL TO ACTION -->
       <section class="collection-cta">
         <p>MAKE IT YOURS</p>
         <h2>Every room starts with an idea.</h2>
@@ -86,42 +140,7 @@
       </section>
     </main>
 
-    <!-- PRODUCT DETAILS MODAL -->
-    <div class="product-modal" id="productModal" aria-hidden="true">
-      <div
-        class="modal-content"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modalTitle"
-      >
-        <button class="modal-close" id="closeModal" aria-label="Close">
-          &times;
-        </button>
-
-        <div class="modal-image">
-          <img id="modalImage" src="" alt="" />
-        </div>
-
-        <div class="modal-info">
-          <p id="modalCategory"></p>
-          <h2 id="modalTitle"></h2>
-          <span class="modal-price" id="modalPrice"></span>
-          <p id="modalDescription"></p>
-
-          <div class="modal-specifications">
-            <p><strong>Material:</strong> <span id="modalMaterial"></span></p>
-            <p>
-              <strong>Dimensions:</strong> <span id="modalDimensions"></span>
-            </p>
-          </div>
-
-          <button class="modal-favorite" id="modalFavorite">
-            ♡ Add to Favorites
-          </button>
-        </div>
-      </div>
-    </div>
-
+    <!-- FOOTER -->
     <footer>
       <p>THELB — The Essence of Living</p>
       <p>© 2026 THELB. All rights reserved.</p>
