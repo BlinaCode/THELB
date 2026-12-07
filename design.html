@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+    <title>THELB | Design Studio</title>
+
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/design-studio.css">
+    <script> scr="JS/design.js"</script>
+</head>
+
+<body>
+    
+    <header>
+
+        <nav>
+          <a href="index.html" class="logo">THELB</a>
+
+          <ul>
+             <li><a href="index.html">Home</a></li>
+             <li><a href="collection.html">Collection</a></li>
+             <li><a href="design.html">Design Studio</a></li>
+             <li> <a href="designers.html">Designers</a></li>
+          </ul>
+
+        <div class="nav-account">
+            <a href="login.html">Login</a>
+            <a href="register.html">Sign Up</a>
+        </div>
+     </nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="studio-hero">
+          
+            <div class="studio-hero-content"> 
+
+                <p class="studio-label">THE ART OF PERSONAL DESIGN</p>
+                
+                <h1>Create a Space That Feels Like You.</h1>
+
+                <p class="studio-description">
+                    Every home tells a story.Explore colours,materials
+                    and furniture to bring your vision to life and create
+                    a space that reflects your personality.
+                </p>
+
+                <a href="#design-workspace" class="btn-primary">
+                    Start Designing
+                </a>
+
+            </div>
+
+            <div class="studio-hero-image">
+
+                <img 
+                      src="images/home/living-room.jpg" 
+                      alt="Elegant living room interior"
+                 >
+
+            </div>
+
+        </section>
+
+        <section class="design-workspace" id="design-workspace">
+
+            <div class="studio-section-heading">
+
+                <p>YOUR CREATIVE SPACE</p>
+
+                <h2>Bring Your Vision to Life</h2>
+
+                <span>
+                    Choose the details that make your space truly yours.
+                </span>
+
+            </div>
+
+            <div class="studio-layout">
+
+                <article class="design-options">
+                    
+                    <div class="options-heading">
+
+                        <p class="studio-label">PERSONALISE YOUR ROOM</p>
+
+                        <h3>Design Preferences</h3>
+
+            </div>
+
+
+            <div class="design-field">
+
+                <label for="roomType">Room Type</label>
+
+                <select name="roomType" id="roomType">
+
+                <option value="living">Living Room</option>
+                <option value="bedroom">Bedroom</option>
+                <option value="dining">Dining Room</option>
+               
+            </select>
+
+            </div>
+
+            <div class="design-field">
+
+                <label for="interiorStyle">Interior Style</label>
+
+                <select name="interiorStyle" id="interiorStyle">
+
+                    <option value="modern">Modern</option>
+                    <option value="minimalist">Minimalist</option>
+                    <option value="classic">Classic</option>
+                    <option value="scandinavian">Scandinavian</option>
+
+                </select>
+
+
+            </div>
+
+            <div class="design-field">
+
+                <label>Choose Your Colour Palette</label>
+
+                <div class="colour-options">
+
+                    <button type="button" class="colour-choice selected"
+                    data-colour="#c8b49b" aria-label="Warm beige">
+                    </button>
+
+                    <button type="button" class="colour-choice"
+                    data-colour="#858b70" aria-label="Olive green">
+                    </button>
+
+                    <button type="button" class="colour-choice"
+                    data-colour="##8b8177" aria-label="Warm grey">
+                    </button>
+
+                    <button type="button" class="colour-choice"
+                    data-colour="#a77d68" aria-label="Terracotta">
+                    </button>
+
+                    <button type="button" class="colour-choice"
+                    data-colour="#d6c5a8" aria-label="Soft sand">
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="design-field">
+
+                <label for="material">Materials</label>
+
+                <select name="material" id="material">
+
+                    <option value="wood">Natural Wood</option>
+                    <option value="marble">Marble</option>
+                    <option value="linen">Soft Linen</option>
+                    <option value="stone">Natural Stone</option>
+
+                </select>
+
+
+            </div>
+
+            <div class="design-field">
+
+                <label for="furniture">Furniture Selection</label>
+
+                <select name="furniture" id="furniture">
+
+                    <option value="sofa">The Oslo Sofa</option>
+                    <option value="chair">Forma Lounge Chair</option>
+                    <option value="table">Atelier Coffee Table</option>
+                    <option value="lighting">Arc Floor Lamp</option>
+
+                </select>
+
+            </div>
+
+            <div class="options-note">
+
+                <span>THELB DESIGN STUDIO</span>
+
+                <p>
+                    Throughtful choices create meaningful spaces.
+                </p>
+
+            </div>
+
+            </article>
+
+            <article class="room-preview">
+
+                <div class="preview-heading">
+                    <div>
+
+                        <p class="studio-label">YOUR INTERIOR CONCEPT</p>
+                         
+                        <h3>Room Preview</h3>
+                    </div>
+
+                    <span class="preview-status"> 
+                        Design Preview
+                    </span>
+
+                </div>
+
+                <div class="preview-image" id="previewArea">
+
+                    <img 
+                        id="roomPreview"
+                        src="images/home/living-room.jpg" 
+                        alt="Living room design preview"
+                    >
+
+                </div>
+
+                <div class="preview-details">
+
+                    <div>
+                        <p class="preview-caption">SELECT SPACE</p>
+
+                        <h4 id="previewRoomName">Living Room</h4>
+
+                    </div>
+
+                    <div> 
+
+                        <p class="preview-caption">DESIGN STYLE</p>
+
+                        <h4 id="previewStyleName">Modern</h4>
+
+                    </div>
+
+                </div>
+
+                <div class="furniture-preview">
+
+                    <img 
+                        id="furniturePreview"
+                        src="images/furniture/oslo-sofa.jpg"
+                        alt="The Oslo Sofa"
+                     >
+
+                </div>
+
+                <div class="furniture-details">
+
+                    <p class="preview-caption">SELECTED FURNITURE</p>
+
+                    <h4 id="furnitureName">The Oslo Sofa</h4>
+
+                    <a href="collection.html">Explore Collection</a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<section class="photo-section">
+
+    <div class="photo-content"> 
+
+        <p class="studio-label"> A PERSONAL STARTING POINT</p>
+
+        <h2>Your Room,Your Inspiration.</h2>
+       
+        <p>
+            Start with a space you already love.Bring your own
+            room photograph and use it as inspiration for your 
+            next interior design idea.
+        </p>
+
+    </div>
+
+    <div class="photo-upload">
+
+        <div class="upload-icon">+</div>
+
+        <h3>Upload Your Room Photo</h3>
+
+        <p>
+            Select a photograph from your device to get started.
+        </p>
+
+        <label for="roomPhoto" class="upload-button">
+            Choose Image
+        </label>
+
+        <input
+            type="file"
+            id="roomPhoto"
+            name="roomPhoto"
+            accept="image/*"
+        >
+
+        <p class="upload-note">
+             Supported format:JPG,PNG
+        </p>
+
+
+    </div>
+
+</section>
+
+<section class="studio-cta">
+
+    <p class="studio-label">NEED A LITTLE GIDANCE?</p>
+
+    <h2>Great Spaces Begin With Great Ideas.</h2>
+
+    <p> 
+        Our design team is here to help you turn your vision
+        into a space that feels like home.
+    </p>
+
+    <a href="designers.html" class="btn-primary">
+        Meet Our Desingers
+    </a>
+
+</section>
+    
+ </main>
+
+ 
+   <footer>
+
+    <p>THELB-The Essence of Living</p>
+
+    <p>&#169 2026 THELB.All rights reserved</p>
+   </footer>
+
+</body>
+
+</html>
