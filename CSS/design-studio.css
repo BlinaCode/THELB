@@ -512,3 +512,60 @@
     }
 
 }
+
+
+/*  13.User budget and room size */
+
+.budget-fields {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.budget-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.budget-field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #49443e;
+}
+
+.budget-field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8cec1;
+    border-radius: 6px;
+    background-color: #faf8f4;
+    color: #39352f;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.budget-field input:focus {
+    outline: none;
+    border-color: #9b8065;
+}
+
+.budget-result {
+    margin-top: 16px;
+    padding: 14px;
+    background-color: #eee8df;
+    border-radius: 6px;
+}
+
+.budget-result p {
+    margin: 5px 0;
+    color: #49443e;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .budget-fields {
+        flex-direction: column;
+    }
+}
