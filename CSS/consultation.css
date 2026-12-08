@@ -211,3 +211,118 @@
     font-size: 27px;
   }
 }
+
+/* Consultation confirmation after submitting the form */
+
+.consultation-confirmation {
+    margin-top: 25px;
+    padding: 30px;
+    background-color: #e9e0d5;
+    border: 1px solid #d4c5b5;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.confirmation-label {
+    color: #92775f;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.consultation-confirmation h2 {
+    color: #40352c;
+    margin-bottom: 15px;
+}
+
+.confirmation-description {
+    color: #65584d;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 450px;
+    margin: 0 auto 25px;
+}
+
+.confirmation-designer {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 18px;
+    background-color: #f5f0e9;
+    text-align: left;
+    border-radius: 5px;
+}
+
+.confirmation-designer-link {
+    display: block;
+    flex-shrink: 0;
+}
+
+.confirmation-designer img {
+    display: block;
+    width: 125px;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.confirmation-designer-info h3 {
+    color: #40352c;
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.confirmation-role {
+    color: #92775f;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.confirmation-designer-info > p:not(.confirmation-role) {
+    color: #65584d;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.confirmation-profile-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #6d5039;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    border-bottom: 1px solid #6d5039;
+    padding-bottom: 4px;
+}
+
+.confirmation-profile-link:hover {
+    color: #a17b58;
+}
+
+.confirmation-closing {
+    color: #65584d;
+    font-size: 13px;
+    margin-top: 22px;
+}
+
+@media (max-width: 600px) {
+    .consultation-confirmation {
+        padding: 20px;
+    }
+
+    .confirmation-designer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .confirmation-designer img {
+        width: 150px;
+        height: 175px;
+    }
+}
