@@ -9,7 +9,7 @@
 
     <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="CSS/design-studio.css">
-    <script scr="JS/design.js" defer ></script>
+    <script src="JS/design.js" defer ></script>
 </head>
 
 <body>
@@ -100,12 +100,19 @@
                 <label for="roomType">Room Type</label>
 
                 <select name="roomType" id="roomType">
+                    <option value="living">Living Room</option>
+                    <option value="bedroom">Bedroom</option>
+                    <option value="dining">Dining Room</option>
+                    <option value="kitchen">Kitchen</option>
+                    <option value="bathroom">Bathroom</option>
+                    <option value="office">Home Office</option>
+                    <option value="kids">Kids Room</option>
+                    <option value="hallway">Hallway</option>
+                    <option value="guest">Guest Room</option>
+                    <option value="workspace">Office Workspace</option>
 
-                <option value="living">Living Room</option>
-                <option value="bedroom">Bedroom</option>
-                <option value="dining">Dining Room</option>
                
-            </select>
+                </select>
 
             </div>
 
@@ -114,11 +121,18 @@
                 <label for="interiorStyle">Interior Style</label>
 
                 <select name="interiorStyle" id="interiorStyle">
+                     <option value="modern">Modern</option>
+                     <option value="minimalist">Minimalist</option>
+                     <option value="classic">Classic</option>
+                     <option value="scandinavian">Scandinavian</option>
+                     <option value="japandi">Japandi</option>
+                     <option value="industrial">Industrial</option>
+                     <option value="luxury">Luxury</option>
+                     <option value="contemporary">Contemporary</option>
+                     <option value="mediterranean">Mediterranean</option>
+                     <option value="bohemian">Bohemian</option>
 
-                    <option value="modern">Modern</option>
-                    <option value="minimalist">Minimalist</option>
-                    <option value="classic">Classic</option>
-                    <option value="scandinavian">Scandinavian</option>
+
 
                 </select>
 
@@ -130,29 +144,47 @@
                 <label>Choose Your Colour Palette</label>
 
                 <div class="colour-options">
-
-                    <button type="button" class="colour-choice selected"
-                    data-colour="#c8b49b" aria-label="Warm beige">
-                    </button>
-
-                    <button type="button" class="colour-choice"
-                    data-colour="#858b70" aria-label="Olive green">
-                    </button>
+                     <button type="button" class="colour-choice selected"
+                        data-colour="#c8b49b" aria-label="Warm Beige"
+                        title="Warm Beige"></button>
 
                     <button type="button" class="colour-choice"
-                    data-colour="#8b8177" aria-label="Warm grey">
-                    </button>
+                       data-colour="#858b70" aria-label="Olive Green"
+                       title="Olive Green"></button>
 
                     <button type="button" class="colour-choice"
-                    data-colour="#a77d68" aria-label="Terracotta">
-                    </button>
+                       data-colour="#8b8177" aria-label="Warm Grey"
+                       title="Warm Grey"></button>
 
                     <button type="button" class="colour-choice"
-                    data-colour="#d6c5a8" aria-label="Soft sand">
-                    </button>
+                       data-colour="#a77d68" aria-label="Terracotta"
+                       title="Terracotta"></button>
+
+                    <button type="button" class="colour-choice"
+                       data-colour="#d6c5a8" aria-label="Soft Sand"
+                       title="Soft Sand"></button>
+
+                    <button type="button" class="colour-choice"
+                       data-colour="#52634f" aria-label="Forest Green"
+                       title="Forest Green"></button>
+
+                    <button type="button" class="colour-choice"
+                       data-colour="#b8c4b5" aria-label="Sage"
+                       title="Sage"></button>
+
+                    <button type="button" class="colour-choice"
+                       data-colour="#b58c91" aria-label="Muted Rose"
+                       title="Muted Rose"></button>
+
+                    <button type="button" class="colour-choice"
+                       data-colour="#343b36" aria-label="Charcoal"
+                       title="Charcoal"></button>
+
+                    <button type="button" class="colour-choice"
+                       data-colour="#e8dfd1" aria-label="Ivory"
+                       title="Ivory"></button>
 
                 </div>
-
             </div>
 
             <div class="design-field">
@@ -160,14 +192,17 @@
                 <label for="material">Materials</label>
 
                 <select name="material" id="material">
-
                     <option value="wood">Natural Wood</option>
                     <option value="marble">Marble</option>
                     <option value="linen">Soft Linen</option>
                     <option value="stone">Natural Stone</option>
-
+                    <option value="boucle">Bouclé Fabric</option>
+                    <option value="velvet">Velvet</option>
+                    <option value="leather">Leather</option>
+                    <option value="brass">Brushed Brass</option>
+                    <option value="ceramic">Ceramic</option>
+                
                 </select>
-
 
             </div>
 
@@ -176,15 +211,42 @@
                 <label for="furniture">Furniture Selection</label>
 
                 <select name="furniture" id="furniture">
-
-                    <option value="sofa">The Oslo Sofa</option>
-                    <option value="chair">Forma Lounge Chair</option>
-                    <option value="table">Atelier Coffee Table</option>
-                    <option value="lighting">Arc Floor Lamp</option>
+                     <option value="sofa">Novaro Sofa</option>
+                     <option value="retro-sofa">Retro Sofa</option>
+                     <option value="chair">Forma Lounge Chair</option>
+                     <option value="boucle-chair">Bouclé Armchair</option>
+                     <option value="table">Atelier Coffee Table</option>
+                     <option value="side-table">Travertine Side Table</option>
+                     <option value="lighting">Arc Floor Lamp</option>
+                     <option value="pendant">Industrial Pendant Light</option>
+                     <option value="sculpture">Abstract Sculpture</option>
+                     <option value="vase">Organic Vase</option>
 
                 </select>
 
             </div>
+
+            <div class="design-field">
+                <label for="roomSize">Room Size (m²)</label>
+                <input type="number" id="roomSize" min="5" max="500"
+                   value="25" placeholder="Enter room size">
+            
+            </div>
+
+            <div class="design-field">
+                <label for="roomBudget">Your Budget (€)</label>
+                <input type="number" id="roomBudget" min="100"
+                   value="5000" placeholder="Enter your budget">
+            
+            </div>
+
+            <div class="budget-result">
+                <p class="preview-caption">YOUR DESIGN BUDGET</p>
+                <h4 id="budgetResult">€5,000</h4>
+                <p id="budgetMessage">Your budget is ready for planning.</p>
+
+            </div>
+
 
             <div class="options-note">
 
@@ -244,12 +306,15 @@
                 </div>
 
                 <div class="furniture-preview">
+                    <div class="furniture-image">
 
                     <img 
                         id="furniturePreview"
                         src="images/furniture/oslo-sofa.jpg"
                         alt="The Oslo Sofa"
                      >
+
+                    </div>
 
                 </div>
 
