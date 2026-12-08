@@ -341,9 +341,11 @@
 
 .photo-content h2{
     font-family: Georgia,  serif;
-    color: #716456;
-    font-size: 14px;
-    line-height: 1.9;
+    color: #292724;
+    font-size: 38px;
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 20px;
 }
 
 .photo-upload{

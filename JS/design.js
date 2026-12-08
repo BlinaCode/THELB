@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded",function(){
      //marrja e elementeve nga html
     const roomType= document.getElementById("roomType");
     const interiorStyle= document.getElementById("interiorStyle");
-    const material= document.getElementById("materal");
+    const material= document.getElementById("material");
     const furniture= document.getElementById("furniture");
 
 
@@ -90,7 +90,7 @@ furniture.addEventListener("change",function(){
 
     furnitureName.textContent = furnitureOptions[selectedFurniture];
 
-    furniturePreview.alt = furnitureOptions[selectedFurniture];
+    furniturePreview.src = furnitureOptions[selectedFurniture];
 
 
 });
@@ -115,8 +115,8 @@ roomPhoto.addEventListener("change", function (){
 
     const imageURL = URL.createObjectURL(file);
 
-    roomPreview.scr = imageURL;
-    roomPhoto.alt = "Your uploaded room photograph";
+    roomPreview.src = imageURL;
+    roomPreview.alt = "Your uploaded room photograph";
 
     uploadNote.textContent = "Your room photo has been uploaded successfully";
 
