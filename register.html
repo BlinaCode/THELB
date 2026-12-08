@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>THELB | Create Account</title>
+
+        <link rel="stylesheet" href="CSS/style.css"/>
+        <link rel="stylesheet" href="CSS/forms.css"/>
+        <link rel="stylesheet" href="CSS/register.css"/>
+
+        <script src="JS/auth.js" defer></script>
+        <script src="JS/register.js" defer></script>
+    </head>
+
+    <body>
+        <header>
+            <nav>
+                <a href="index.html" class="logo">THELB</a>
+
+                <Ul>
+                    <li><a href="index.html" >Home</a></li>
+                    <li><a href="collection.html" >Collection</a></li>
+                    <li><a href="design.html" >Design Studio</a></li>
+                    <li><a href="designers.html" >Designers</a></li>
+                </Ul>
+
+                <div class="nav-account">
+                    <a href="login.html">Login</a>
+                    <a href="register.html" >Sign Up</a>
+
+
+                </div>
+                
+            </nav>
+        </header>
+
+        <main class="auth-page register-page">
+            <section class="auth-container">
+
+                <div class="auth-heading">
+                    <p>JOIN THELB MEMBERS</p>
+
+                    <h1>Create your account</h1>
+
+                    <span>
+                        Start discovering spaces that feel liken you.
+                    </span>
+
+                </div>
+
+                <form id="registerForm" novalidate>
+
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+
+                        <input 
+                        type="text"
+                        id="firstName"
+                        name="firstName"
+                        placeholder="Enter your first name"
+                        required
+                        />
+
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+
+                        <input 
+                        type="text"
+                        id="lastName"
+                        name="lastName"
+                        placeholder="Enter your last name"
+                        required
+                        />
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerEmail">Email Address</label>
+                        
+                        <input
+                         type="email"
+                         id="registerEmail"
+                         name="email"
+                         placeholder="Enter your email"
+                         required
+                         />
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+
+                        <div class="password-wrapper">
+                            <input 
+                            type="password"
+                            id="registerPassword"
+                            name="password"
+                            placeholder="Create a password"
+                            minlength="8"
+                            required
+                            />
+
+                            <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="registerPassword"
+                            >
+                             Show
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+
+                        <div class="password-wrapper">
+                            <input 
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            placeholder="Confirm your password"
+                            required
+                            />
+
+                            <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="confirmPassword"
+                            >
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="designInterest">Your Design Interest</label>
+
+                        <select name="designInterest" id="designInterest" required>
+                            <option value="">Choose your interest</option>
+                            <option value="living-room">Living Room Design</option>
+                            <option value="bedroom">Bedroom Design</option>
+                            <option value="materials">Materials and Colours</option>
+                            <option value="full-home">Complete Home Design</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="terms-field">
+                        <input 
+                        type="checkbox"
+                        id="terms"
+                        name="terms"
+                        required
+                        />
+
+                        <label for="terms">
+                            I agree to the Terms and Conditions.
+                        </label>
+
+                    </div>
+
+                    <p
+                    class="auth-message"
+                    id="registerMessage"
+                    aria-live="polite"
+
+                    ></p>
+
+                    <button type="submit" class="auth-submit">
+                        Create Account
+                    </button>
+                </form>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <a href="login.html">Login here</a>
+                </p>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>THELB-The Essence of Living</p>
+            <p>© 2026 THELB. All rights reserved.</p>
+        </footer>
+    </body>
+</html>
