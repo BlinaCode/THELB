@@ -193,6 +193,14 @@ body {
   color: #51483f;
   font-size: 19px;
   cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.favorite-btn:hover {
+  background: #51483f;
+  color: #fff;
 }
 
 .favorite-btn.active {
@@ -266,18 +274,31 @@ body {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  display: none;
+
+  display: flex;
   align-items: center;
   justify-content: center;
-  padding: 25px;
-  background: rgba(35, 31, 27, 0.62);
-}
 
-/* IMPORTANT: matches JavaScript classList.add("show") */
+  padding: 25px;
+
+  background: rgba(35, 31, 27, 0.62);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
 
 .product-modal.show {
-  display: flex;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
+
+/* MODAL CONTENT */
 
 .product-modal-content {
   position: relative;
@@ -288,6 +309,16 @@ body {
   max-height: 85vh;
   overflow: auto;
   background: #f7f5f0;
+  opacity: 0;
+  transform: translateY(12px) scale(0.985);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.product-modal.show .product-modal-content {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 /* CLOSE */
@@ -297,14 +328,27 @@ body {
   top: 15px;
   right: 15px;
   z-index: 5;
+
   width: 34px;
   height: 34px;
+
   border: none;
   border-radius: 50%;
+
   background: rgba(247, 245, 240, 0.95);
   color: #302c28;
+
   font-size: 23px;
   cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.modal-close:hover {
+  background: #e9e1d7;
+  transform: rotate(90deg);
 }
 
 /* IMAGE */
@@ -312,14 +356,18 @@ body {
 .modal-image {
   min-height: 430px;
   overflow: hidden;
-  background: #ece8e0;
+  background: #e9e1d7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .modal-image img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: 90%;
+  object-fit: contain;
+  object-position: center;
 }
 
 /* INFORMATION */
@@ -328,7 +376,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 48px 40px;
+  padding: 48px 38px;
 }
 
 #modalCategory {
@@ -350,7 +398,9 @@ body {
 .modal-price {
   margin-bottom: 22px;
   color: #51483f;
-  font-size: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
 }
 
 .modal-description {
@@ -387,23 +437,206 @@ body {
   line-height: 1.6;
 }
 
+/* =========================================
+   PRODUCT CUSTOMIZATION
+========================================= */
+
+.product-customization {
+  margin-top: 25px;
+  padding-top: 22px;
+  border-top: 1px solid #e2dcd2;
+}
+
+.product-customization[hidden] {
+  display: none;
+}
+
+.customization-section {
+  margin-bottom: 24px;
+}
+
+.customization-section h3 {
+  margin: 0 0 9px;
+  color: #302c28;
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: normal;
+}
+
+.selected-option {
+  margin: 0 0 14px;
+  color: #81796f;
+  font-size: 12px;
+}
+
+/* COLOUR SWATCHES */
+
+.colour-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.colour-option {
+  position: relative;
+
+  width: 34px;
+  height: 34px;
+
+  padding: 0;
+
+  border: 3px solid #f7f5f0;
+  border-radius: 50%;
+
+  outline: 1px solid transparent;
+
+  background: var(--swatch);
+
+  cursor: pointer;
+
+  transition:
+    outline-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.colour-option:hover {
+  transform: scale(1.08);
+}
+
+.colour-option.active {
+  outline: 1px solid #302c28;
+}
+
+.colour-option:focus-visible {
+  outline: 2px solid #302c28;
+  outline-offset: 4px;
+}
+
+/* UPHOLSTERY OPTIONS */
+
+.material-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.material-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 8px 15px 8px 9px;
+
+  border: 1px solid #ded7ce;
+  background: transparent;
+
+  color: #51483f;
+  font-family: inherit;
+  font-size: 12px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* FABRIC TEXTURES */
+
+.material-option::before {
+  content: "";
+  display: block;
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(48, 44, 40, 0.12);
+}
+
+.material-option[data-material="Bouclé"]::before {
+  background-color: #ded1bd;
+  background-image:
+    radial-gradient(#b9a58c 1px, transparent 1.5px),
+    radial-gradient(#f4ebdd 1px, transparent 1.5px);
+  background-size:
+    5px 5px,
+    7px 7px;
+  background-position:
+    0 0,
+    2px 2px;
+}
+
+.material-option[data-material="Linen"]::before {
+  background-color: #c9b99f;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.35) 3px,
+    transparent 4px
+  );
+}
+
+.material-option[data-material="Velvet"]::before {
+  background: linear-gradient(
+    135deg,
+    #a17d68,
+    #745340 45%,
+    #b08d77 75%,
+    #674936
+  );
+}
+
+.material-option:hover {
+  border-color: #a18d78;
+  transform: translateY(-2px);
+}
+
+.material-option.active {
+  border-color: #51483f;
+  background: #eee9e1;
+  color: #302c28;
+}
+
+.material-option:focus-visible {
+  outline: 2px solid #302c28;
+  outline-offset: 3px;
+}
+
 /* MODAL FAVORITE */
 
 .modal-favorite {
   align-self: flex-start;
   margin-top: 25px;
   padding: 11px 18px;
+
   border: 1px solid #b7aa9b;
   background: transparent;
   color: #51483f;
+
   font-size: 10px;
   letter-spacing: 1px;
   text-transform: uppercase;
+
   cursor: pointer;
-  transition: 0.25s ease;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
-.modal-favorite:hover,
+.modal-favorite:hover {
+  background: #51483f;
+  border-color: #51483f;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
 .modal-favorite.active {
   background: #51483f;
   border-color: #51483f;
@@ -483,8 +716,20 @@ body {
   }
 
   .modal-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
     height: 260px;
     min-height: 260px;
+    overflow: hidden;
+  }
+
+  .modal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
   .modal-info {
@@ -504,4 +749,191 @@ body {
   .collection-hero h1 {
     font-size: 34px;
   }
+}
+
+/* =========================================
+   CLICKABLE PRODUCT IMAGES
+========================================= */
+
+.product-image img[data-details] {
+  cursor: pointer;
+}
+
+.product-image img[data-details]:focus-visible {
+  outline: 2px solid #302c28;
+  outline-offset: -3px;
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .product-modal,
+  .product-modal-content,
+  .modal-close,
+  .modal-favorite,
+  .favorite-btn,
+  .colour-option,
+  .material-option {
+    transition: none;
+  }
+}
+.customization-note {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: normal;
+  color: #81796f;
+  line-height: 1.7;
+  letter-spacing: 0.2px;
+}
+
+/* =========================================
+   UNIVERSAL PRODUCT CUSTOMIZATION OPTIONS
+========================================= */
+
+.custom-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.custom-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border: 1px solid #ded7ce;
+  background: transparent;
+  color: #51483f;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.custom-option-swatch {
+  display: block;
+  flex-shrink: 0;
+  width: 23px;
+  height: 23px;
+  border: 1px solid rgba(48, 44, 40, 0.14);
+  border-radius: 50%;
+  background: var(--swatch);
+}
+
+.custom-option:hover {
+  border-color: #a18d78;
+  transform: translateY(-2px);
+}
+
+.custom-option.active {
+  border-color: #51483f;
+  background: #eee9e1;
+  color: #302c28;
+}
+
+.custom-option:focus-visible {
+  outline: 2px solid #302c28;
+  outline-offset: 3px;
+}
+
+.customization-note {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: normal;
+  color: #81796f;
+  line-height: 1.7;
+  letter-spacing: 0.2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .custom-option {
+    transition: none;
+  }
+}
+/* =========================================
+   PRODUCT DETAILS — RIGHT PANEL SPACING
+========================================= */
+
+.modal-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+.modal-info h2 {
+  margin-bottom: 8px;
+}
+
+.modal-description {
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.modal-specifications {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.product-customization {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.customization-note {
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+
+.modal-favorite {
+  margin-top: 10px;
+  flex-shrink: 0;
+}
+/* =========================================
+   COMPACT CUSTOMIZATION — PRODUCT DETAILS
+========================================= */
+
+#customizationOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.custom-options {
+  gap: 6px;
+}
+
+.custom-option {
+  padding: 5px 9px;
+  gap: 6px;
+  font-size: 10px;
+}
+
+.custom-option-swatch {
+  width: 18px;
+  height: 18px;
+}
+
+.product-customization {
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+
+.customization-note {
+  font-size: 10px;
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+.modal-favorite {
+  margin-top: 8px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
