@@ -196,3 +196,13 @@
     padding: 65px 22px;
   }
 }
+
+/* Adjust Arta's portrait */
+.designer-card:nth-child(1) img {
+    object-position: center 25%;
+}
+
+/* Adjust Elira's portrait */
+.designer-card:nth-child(3) img {
+    object-position: center 25%;
+}
