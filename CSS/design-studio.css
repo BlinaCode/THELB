@@ -569,3 +569,228 @@
         flex-direction: column;
     }
 }
+
+
+/* =========================================
+   THELB - DESIGN STUDIO IMPROVEMENTS
+========================================= */
+
+/* Workspace layout */
+
+.studio-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.room-preview {
+    align-self: flex-start;
+    min-width: 0;
+}
+
+.preview-image {
+    margin-bottom: 0;
+}
+
+/* Furniture selection */
+
+.furniture-selection {
+    margin-top: 25px;
+}
+
+.furniture-selection h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: #292724;
+    margin-bottom: 8px;
+}
+
+.furniture-selection > p {
+    font-size: 12px;
+    color: #716456;
+    margin-bottom: 15px;
+}
+
+.furniture-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.furniture-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 9px;
+    border: 1px solid #d8cfc4;
+    background-color: #f3efe8;
+    cursor: pointer;
+    transition: 0.3s ease;
+    min-width: 0;
+}
+
+.furniture-option:hover {
+    border-color: #8b7865;
+    transform: translateY(-2px);
+}
+
+.furniture-option:has(input:checked) {
+    border: 2px solid #8b7865;
+    background-color: #e9e1d7;
+}
+
+.furniture-option input {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    accent-color: #51483f;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+.furniture-option img {
+    display: block;
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+}
+
+.furniture-option span {
+    font-size: 12px;
+    color: #51483f;
+}
+
+/* Furniture preview */
+
+.furniture-preview {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-top: 15px;
+    margin-bottom: 0;
+}
+
+.furniture-image {
+    width: 110px;
+    height: 100px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background-color: #e9e1d7;
+}
+
+.furniture-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.furniture-details {
+    min-width: 0;
+}
+
+#selectedFurnitureList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 10px 0;
+}
+
+.selected-furniture-item {
+    padding: 6px 9px;
+    background-color: #e9e1d7;
+    color: #51483f;
+    font-size: 11px;
+}
+
+/* Independent room size and budget */
+
+.budget-fields {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.budget-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.design-field input[type="number"] {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d8cfc4;
+    background-color: #fff;
+    color: #51483f;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.design-field input[type="number"]:focus {
+    outline: none;
+    border-color: #8b7865;
+}
+
+.budget-result {
+    margin-top: 16px;
+    padding: 14px;
+    background-color: #eee8df;
+}
+
+.budget-result h4 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: normal;
+    color: #292724;
+    margin: 7px 0;
+}
+
+.budget-result p {
+    color: #49443e;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+    .studio-layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .design-options,
+    .room-preview {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .furniture-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .furniture-preview {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .furniture-image {
+        width: 95px;
+        height: 90px;
+    }
+
+    .budget-fields {
+        flex-direction: column;
+    }
+
+}
+
