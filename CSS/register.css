@@ -1,0 +1,66 @@
+.register-page .auth-container{
+    max-width: 520px;
+}
+
+.register-page .form-group select{
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d8cfc4;
+    background-color: #fff;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.register-page .form-group select:focus {
+    border-color: #8b7865;
+
+}
+
+.terms-field{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 8px 0 20px;
+}
+
+.terms-field input {
+    margin-top: 3px;
+    accent-color: #51483f;
+    cursor: pointer;   
+}
+
+.terms-field label{
+    color: #716456;
+    font-size: 12px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.register-page .auth-message{
+    min-height: 18px;
+}
+
+.register-page .auth-message.error {
+    color:  #a3483d;
+}
+
+.register-page .auth-message.success{
+    color: #54704d;
+}
+
+@media (max-width: 600px){
+    .register-page{
+        padding: 45px 15px;
+    }
+
+    .register-page .auth-container{
+        padding: 35px 22p;
+    
+    }
+
+    .register-page .auth-heading h1 {
+        white-space: normal;
+        font-size: 30px;
+    }
+}
