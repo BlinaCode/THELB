@@ -1,3 +1,7 @@
+/* =================================
+   GLOBAL STYLES
+================================= */
+
 * {
   margin: 0;
   padding: 0;
@@ -13,6 +17,10 @@ body {
 img {
   max-width: 100%;
 }
+
+/* =================================
+   HEADER & NAVIGATION
+================================= */
 
 header {
   width: 100%;
@@ -56,6 +64,10 @@ nav ul li a:hover,
   display: flex;
   gap: 20px;
 }
+
+/* =================================
+   HERO SECTION
+================================= */
 
 .hero {
   display: flex;
@@ -137,6 +149,10 @@ nav ul li a:hover,
   object-fit: cover;
 }
 
+/* =================================
+   EXPLORE EVERY SPACE
+================================= */
+
 .featured {
   padding: 90px 7%;
 }
@@ -165,27 +181,32 @@ nav ul li a:hover,
   font-size: 14px;
 }
 
+/* ROOM GRID */
+
 .collection-grid {
-  display: flex;
-  gap: 25px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px 25px;
 }
 
 .collection-card {
-  flex: 1;
+  min-width: 0;
   overflow: hidden;
 }
 
 .collection-card img {
+  display: block;
   width: 100%;
   height: 380px;
   object-fit: cover;
-  display: block;
   transition: transform 0.4s;
 }
 
 .collection-card:hover img {
   transform: scale(1.04);
 }
+
+/* ROOM INFORMATION */
 
 .collection-info {
   padding: 20px 0;
@@ -207,6 +228,10 @@ nav ul li a:hover,
 .collection-info a:hover {
   color: #292724;
 }
+
+/* =================================
+   INSPIRATION SLIDER
+================================= */
 
 .inspiration {
   padding: 90px 7%;
@@ -270,6 +295,8 @@ nav ul li a:hover,
   font-size: 14px;
 }
 
+/* SLIDER BUTTONS */
+
 .slider-btn {
   position: absolute;
   top: 50%;
@@ -295,6 +322,8 @@ nav ul li a:hover,
   right: 15px;
 }
 
+/* SLIDER DOTS */
+
 .slider-dots {
   position: absolute;
   bottom: 18px;
@@ -318,6 +347,10 @@ nav ul li a:hover,
   background-color: white;
 }
 
+/* =================================
+   CALL TO ACTION
+================================= */
+
 .home-cta {
   text-align: center;
   padding: 90px 7%;
@@ -338,6 +371,10 @@ nav ul li a:hover,
   margin-bottom: 30px;
 }
 
+/* =================================
+   FOOTER
+================================= */
+
 footer {
   padding: 30px 7%;
   text-align: center;
@@ -345,6 +382,10 @@ footer {
   font-size: 12px;
   line-height: 2;
 }
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
 
 @media (max-width: 900px) {
   nav ul {
@@ -361,17 +402,17 @@ footer {
   }
 
   .collection-grid {
-    flex-wrap: wrap;
-  }
-
-  .collection-card {
-    flex: 1 1 45%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .slider {
     height: 430px;
   }
 }
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
 
 @media (max-width: 600px) {
   header {
@@ -403,7 +444,7 @@ footer {
   }
 
   .collection-grid {
-    flex-direction: column;
+    grid-template-columns: 1fr;
   }
 
   .collection-card img {
