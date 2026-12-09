@@ -174,26 +174,6 @@
     outline-color 0.3s;
 }
 
-.colour-choice:nth-child(1) {
-  background-color: #c8b49b;
-}
-
-.colour-choice:nth-child(2) {
-  background-color: #858b70;
-}
-
-.colour-choice:nth-child(3) {
-  background-color: #8b8177;
-}
-
-.colour-choice:nth-child(4) {
-  background-color: #a77d68;
-}
-
-.colour-choice:nth-child(5) {
-  background-color: #d6c5ad;
-}
-
 .colour-choice:hover {
   transform: scale(1.1);
 }
@@ -408,8 +388,9 @@
 .furniture-option img {
   display: block;
   width: 100%;
-  height: 110px;
-  object-fit: cover;
+  height: 140px;
+  object-fit: contain;
+  background-color: #f8f5f0;
 }
 
 .furniture-option span {
@@ -601,7 +582,84 @@
   text-decoration: none;
 }
 
-/* 14. Responsive Design */
+/* 14. Submit Design */
+
+.design-submit-section {
+  margin-top: 25px;
+  padding: 28px 30px;
+  background-color: #f3efe8;
+  border: 1px solid #d8cfc4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.submit-text {
+  flex: 1;
+}
+
+.submit-text .studio-label {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  margin-bottom: 10px;
+}
+
+.submit-text h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: normal;
+  color: #292724;
+  margin-bottom: 8px;
+}
+
+.submit-text > span {
+  display: block;
+  color: #716456;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+#submitDesign {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  min-width: 205px;
+  padding: 17px 20px;
+  background-color: #51483f;
+  color: #f8f5f0;
+  border: 1px solid #51483f;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#submitDesign span {
+  font-size: 19px;
+  transition: transform 0.3s ease;
+}
+
+#submitDesign:hover {
+  background-color: #858b70;
+  border-color: #858b70;
+}
+
+#submitDesign:hover span {
+  transform: translate(3px, -3px);
+}
+
+#designSubmissionResult {
+  flex-basis: 100%;
+  color: #51483f;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* 15. Responsive Design */
 
 @media (max-width: 900px) {
   .studio-hero {
@@ -692,5 +750,14 @@
   .furniture-image {
     width: 95px;
     height: 90px;
+  }
+
+  .design-submit-section {
+    align-items: stretch;
+    padding: 22px;
+  }
+
+  #submitDesign {
+    width: 100%;
   }
 }
