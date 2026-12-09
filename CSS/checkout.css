@@ -320,3 +320,142 @@
   opacity: 0.65;
   cursor: not-allowed;
 }
+
+/* =================================
+   DEMO CARD PAYMENT
+================================= */
+
+.payment-option {
+  border-radius: 2px;
+}
+
+.payment-option.disabled {
+  opacity: 1;
+  cursor: pointer;
+}
+
+.payment-status {
+  font-size: 10px;
+  letter-spacing: 0.4px;
+}
+
+.payment-demo-panel {
+  margin-top: 20px;
+  padding: 25px;
+  background: #f7f5f2;
+  border: 1px solid #e5e0da;
+  animation: paymentFadeIn 0.3s ease;
+}
+
+.payment-demo-panel[hidden] {
+  display: none;
+}
+
+.payment-demo-heading {
+  margin-bottom: 18px;
+}
+
+.payment-demo-heading h3 {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: #292724;
+  margin-bottom: 8px;
+}
+
+.payment-demo-heading p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #77716a;
+}
+
+.demo-card {
+  min-height: 170px;
+  padding: 22px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #51483f;
+  color: #fff;
+  border-radius: 7px;
+  box-shadow: 0 8px 20px rgba(41, 39, 36, 0.12);
+}
+
+.demo-card-top,
+.demo-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.demo-card-brand {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.demo-card-type {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #e0d6c9;
+}
+
+.demo-card-number {
+  font-size: 19px;
+  letter-spacing: 3px;
+  font-weight: 400;
+}
+
+.demo-card-bottom {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #e0d6c9;
+}
+
+.demo-card-label {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #c8b9a8;
+}
+
+.demo-payment-note {
+  padding: 13px 15px;
+  background: #eee9e1;
+  color: #716456;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.demo-payment-note strong {
+  color: #51483f;
+  font-weight: 500;
+}
+
+@keyframes paymentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 550px) {
+  .payment-demo-panel {
+    padding: 18px;
+  }
+
+  .demo-card {
+    min-height: 155px;
+    padding: 18px;
+  }
+
+  .demo-card-number {
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+}
