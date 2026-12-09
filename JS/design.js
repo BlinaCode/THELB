@@ -464,74 +464,52 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // SUBMIT AND SAVE DESIGN
-
     const submitDesignButton = document.getElementById("submitDesign");
-    const designSubmissionResult = document.getElementById("designSubmissionResult");
 
-    if (submitDesignButton && designSubmissionResult) {
+if (submitDesignButton) {
 
-        submitDesignButton.addEventListener("click", function () {
+    submitDesignButton.addEventListener("click", function () {
 
-            const getSelectedText = function (element) {
-                if (!element || element.selectedIndex < 0) {
-                    return "Not selected";
-                }
+        const getSelectedText = function (element) {
+            if (!element || element.selectedIndex < 0) {
+                return "Not selected";
+            }
 
-                return element.options[element.selectedIndex].text;
-            };
+            return element.options[element.selectedIndex].text;
+        };
 
-            const selectedFurniture = Array.from(furnitureCheckboxes)
-                .filter(function (checkbox) {
-                    return checkbox.checked;
-                })
-                .map(function (checkbox) {
-                    return furnitureItems[checkbox.value]?.name;
-                })
-                .filter(Boolean);
+        const selectedFurniture = Array.from(furnitureCheckboxes)
+            .filter(function (checkbox) {
+                return checkbox.checked;
+            })
+            .map(function (checkbox) {
+                return furnitureItems[checkbox.value]?.name;
+            })
+            .filter(Boolean);
 
-            const design = {
-                room: getSelectedText(roomType),
-                style: getSelectedText(interiorStyle),
-                material: getSelectedText(material),
-                colour: selectedColour || "Not selected",
-                furniture: selectedFurniture,
-                roomSize: roomSize ? roomSize.value : "",
-                budget: roomBudget ? roomBudget.value : "",
-                submittedAt: new Date().toISOString()
-            };
+        const design = {
+            room: getSelectedText(roomType),
+            style: getSelectedText(interiorStyle),
+            material: getSelectedText(material),
+            colour: selectedColour || "Not selected",
+            furniture: selectedFurniture,
+            roomSize: roomSize ? roomSize.value : "",
+            budget: roomBudget ? roomBudget.value : "",
+            submittedAt: new Date().toISOString()
+        };
 
-            localStorage.setItem(
-                "thelbSavedDesign",
-                JSON.stringify(design)
-            );
+        localStorage.setItem(
+            "thelbSavedDesign",
+            JSON.stringify(design)
+        );
 
-            designSubmissionResult.replaceChildren();
+        window.location.href = "consultation.html";
 
-            const heading = document.createElement("h3");
-            heading.textContent = "Your Design Has Been Saved";
+    });
 
-            const details = document.createElement("p");
-            details.textContent =
-                "Room: " + design.room +
-                " | Style: " + design.style +
-                " | Material: " + design.material +
-                " | Colour: " + design.colour +
-                " | Furniture: " +
-                (design.furniture.join(", ") || "None selected") +
-                " | Size: " + (design.roomSize || "Not specified") + " m²" +
-                " | Budget: " + (design.budget ? "€" + design.budget : "Not specified");
+}
 
-            const contactLink = document.createElement("a");
-            contactLink.href = "consultation.html";
-            contactLink.textContent = "Continue to Designer Consultation";
-
-            designSubmissionResult.appendChild(heading);
-            designSubmissionResult.appendChild(details);
-            designSubmissionResult.appendChild(contactLink);
-
-        });
-
-    }
+   
 
     // INITIAL PREVIEW
 
