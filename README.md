@@ -84,21 +84,36 @@ THELB/
 
 ## Getting Started
 
-To run THELB locally:
+Follow these steps to run THELB locally.
 
-1. Clone the repository:
+### 1. Clone the Repository
 
-   ```bash
-   git clone https://github.com/BlinaCode/THELB.git
-   ```
+```bash
+git clone https://github.com/BlinaCode/THELB.git
+```
 
-2. Open the project folder in Visual Studio Code.
+### 2. Open the Project
 
-3. Install the **Live Server** extension if you haven't already.
+Open the cloned `THELB` folder in Visual Studio Code.
 
-4. Open `index.html`.
+### 3. Install Live Server
 
-5. Right-click and select **Open with Live Server**.
+Install the **Live Server** extension from the VS Code Extensions Marketplace.
+
+### 4. Run the Website
+
+1. Open `index.html` in Visual Studio Code.
+2. Right-click inside the file.
+3. Select **Open with Live Server**.
+4. THELB will open in your browser.
+
+### 5. Supabase Configuration
+
+THELB uses Supabase for authentication.
+
+The Supabase project URL and anon key are configured in `JS/supabase.js`.
+
+To use authentication, the Supabase project must remain active and its authentication settings must allow the website's local and deployed URLs.
 
 ## Team
 
