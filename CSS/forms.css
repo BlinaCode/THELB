@@ -1,18 +1,35 @@
+/* ========================================
+   THELB AUTHENTICATION PAGES
+======================================== */
+
 .auth-page {
-  min-height: 75vh;
+  min-height: 100vh;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  padding: 80px 20px;
+  padding: 0;
   background-color: #f3efe8;
 }
 
+/* ========================================
+   AUTHENTICATION CONTAINER
+======================================== */
+
 .auth-container {
-  width: 100%;
+  width: calc(100% - 40px);
   max-width: 480px;
+  margin: auto;
   padding: 50px;
   background-color: #ffffff;
 }
+
+.auth-card {
+  width: 100%;
+}
+
+/* ========================================
+   HEADING
+======================================== */
 
 .auth-heading {
   text-align: center;
@@ -34,11 +51,16 @@
   margin-bottom: 15px;
 }
 
-.auth-heading span {
+.auth-heading p:last-child {
   color: #716456;
   font-size: 14px;
   line-height: 1.6;
+  letter-spacing: normal;
 }
+
+/* ========================================
+   FORM FIELDS
+======================================== */
 
 .form-group {
   margin-bottom: 22px;
@@ -52,6 +74,7 @@
 }
 
 .form-group input {
+  box-sizing: border-box;
   width: 100%;
   padding: 14px;
   border: 1px solid #d8cfc4;
@@ -63,6 +86,10 @@
 .form-group input:focus {
   border-color: #8b7865;
 }
+
+/* ========================================
+   PASSWORD FIELD
+======================================== */
 
 .password-wrapper {
   position: relative;
@@ -84,7 +111,34 @@
   font-size: 12px;
 }
 
+/* ========================================
+   FORGOT PASSWORD
+======================================== */
+
+.forgot-password {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 9px;
+}
+
+.forgot-password a {
+  color: #8b7865;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.forgot-password a:hover {
+  color: #4d4035;
+  text-decoration: underline;
+}
+
+/* ========================================
+   SUBMIT BUTTON
+======================================== */
+
 .auth-submit {
+  box-sizing: border-box;
   width: 100%;
   padding: 15px;
   margin-top: 10px;
@@ -101,12 +155,20 @@
   background-color: #292724;
 }
 
+/* ========================================
+   MESSAGES
+======================================== */
+
 .auth-message {
   margin-top: 15px;
   text-align: center;
   font-size: 13px;
   color: #8b7865;
 }
+
+/* ========================================
+   REGISTER / LOGIN SWITCH
+======================================== */
 
 .auth-switch {
   text-align: center;
@@ -125,13 +187,45 @@
   text-decoration: underline;
 }
 
+/* ========================================
+   FOOTER
+======================================== */
+
+.auth-footer {
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  color: #716456;
+  font-size: 12px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
 @media (max-width: 600px) {
   .auth-container {
     padding: 35px 25px;
   }
 
   .auth-heading h1 {
-    white-space: nowrap;
     font-size: 32px;
+    white-space: nowrap;
   }
+}
+/* ========================================
+   AUTHENTICATION DESCRIPTION
+======================================== */
+
+.auth-heading span {
+  display: block;
+  max-width: 340px;
+  margin: 14px auto 0;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: normal;
+  line-height: 1.8;
+  letter-spacing: 0.15px;
+  color: #9a9187;
+  text-align: center;
 }

@@ -168,16 +168,20 @@ if (registerForm) {
     button.textContent = "Creating account...";
 
     try {
+      const emailRedirectTo = new URL("login.html", window.location.href).href;
+
       const { data, error } = await supabaseClient.auth.signUp({
         email,
         password,
+
         options: {
           data: {
             first_name: firstName,
             last_name: lastName,
             design_interest: designInterest,
           },
-          emailRedirectTo: window.location.origin + "/login.html",
+
+          emailRedirectTo: emailRedirectTo,
         },
       });
 
@@ -199,10 +203,151 @@ if (registerForm) {
         );
       }
     } catch (error) {
+      console.error("Registration error:", error);
       showMessage(message, error.message, "error");
     } finally {
       button.disabled = false;
       button.textContent = "Create Account";
+    }
+  });
+}
+
+// ========================================
+// FORGOT PASSWORD
+// ========================================
+
+const forgotPasswordForm = document.getElementById("forgotPasswordForm");
+
+if (forgotPasswordForm) {
+  forgotPasswordForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("resetEmail").value.trim();
+    const message = document.getElementById("forgotPasswordMessage");
+    const button = forgotPasswordForm.querySelector('button[type="submit"]');
+
+    if (!email) {
+      showMessage(message, "Please enter your email address.", "error");
+      return;
+    }
+
+    if (!supabaseClient?.auth) {
+      showMessage(message, "Authentication connection failed.", "error");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Sending...";
+
+    try {
+      const redirectUrl = new URL("update-password.html", window.location.href)
+        .href;
+
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: redirectUrl,
+      });
+
+      if (error) throw error;
+
+      showMessage(
+        message,
+        "If an account exists for this email, a password reset link will be sent. Please check your inbox.",
+        "success",
+      );
+
+      forgotPasswordForm.reset();
+    } catch (error) {
+      console.error("Password reset error:", error);
+
+      showMessage(
+        message,
+        error.message || "Unable to send the reset email. Please try again.",
+        "error",
+      );
+    } finally {
+      button.disabled = false;
+      button.textContent = "Send Reset Link";
+    }
+  });
+}
+
+// ========================================
+// UPDATE PASSWORD
+// ========================================
+
+const updatePasswordForm = document.getElementById("updatePasswordForm");
+
+if (updatePasswordForm) {
+  updatePasswordForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const newPassword = document.getElementById("newPassword").value;
+    const confirmPassword = document.getElementById("confirmNewPassword").value;
+
+    const message = document.getElementById("updatePasswordMessage");
+    const button = updatePasswordForm.querySelector('button[type="submit"]');
+
+    if (newPassword.length < 8) {
+      showMessage(
+        message,
+        "Password must contain at least 8 characters.",
+        "error",
+      );
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      showMessage(message, "Passwords do not match.", "error");
+      return;
+    }
+
+    if (!supabaseClient?.auth) {
+      showMessage(message, "Authentication connection failed.", "error");
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Updating...";
+
+    try {
+      const {
+        data: { session },
+        error: sessionError,
+      } = await supabaseClient.auth.getSession();
+
+      if (sessionError) throw sessionError;
+
+      if (!session) {
+        throw new Error(
+          "Your reset link is invalid or expired. Please request a new one.",
+        );
+      }
+
+      const { error } = await supabaseClient.auth.updateUser({
+        password: newPassword,
+      });
+
+      if (error) throw error;
+
+      showMessage(
+        message,
+        "Your password has been updated successfully! Redirecting to login...",
+        "success",
+      );
+
+      updatePasswordForm.reset();
+
+      await supabaseClient.auth.signOut();
+
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 2000);
+    } catch (error) {
+      console.error("Password update error:", error);
+      showMessage(message, error.message, "error");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Update Password";
     }
   });
 }

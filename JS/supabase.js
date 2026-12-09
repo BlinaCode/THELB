@@ -6,6 +6,13 @@ const SUPABASE_ANON_KEY =
 window.supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY,
+  {
+    auth: {
+      autoRefreshToken: true,
+      persistSession: true,
+      detectSessionInUrl: true,
+    },
+  },
 );
 
 console.log("THELB Supabase initialized");
