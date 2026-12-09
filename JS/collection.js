@@ -357,7 +357,6 @@ const productVariantImages = {
       Velvet: "images/furniture/novaro-sofa-terracotta-velvet.jpg",
     },
   },
-
   "retro-sofa": {
     "Warm Beige": {
       Linen: "images/furniture/retro-sofa-beige-linen.jpg",
@@ -372,13 +371,11 @@ const productVariantImages = {
       Velvet: "images/furniture/retro-sofa-olive-velvet.jpg",
     },
   },
-
   "forma-chair": {
     "Natural Oak": "images/furniture/forma-chair-natural-oak.jpg",
     Walnut: "images/furniture/forma-chair-walnut.jpg",
     "Dark Wood": "images/furniture/forma-chair-dark-wood.jpg",
   },
-
   "mid-century-chair": {
     "Natural Oak": {
       "Cream Fabric":
@@ -398,14 +395,12 @@ const productVariantImages = {
       "Olive Fabric": "images/furniture/mid-century-chair-dark-wood-olive.jpg",
     },
   },
-
   "boucle-armchair": {
     "Natural Cream": "images/furniture/boucle-armchair-natural-cream.jpg",
     Sand: "images/furniture/boucle-armchair-sand.jpg",
     Olive: "images/furniture/boucle-armchair-olive.jpg",
     Terracotta: "images/furniture/boucle-armchair-terracotta.jpg",
   },
-
   "sculptural-chair": {
     "Natural Oak": {
       Bouclé: "images/furniture/sculptural-chair-natural-oak-boucle.jpg",
@@ -423,25 +418,21 @@ const productVariantImages = {
       Leather: "images/furniture/sculptural-chair-black-leather.jpg",
     },
   },
-
   "industrial-chair": {
     "Matte Black": "images/furniture/industrial-chair-matte-black.jpg",
     "Brushed Steel": "images/furniture/industrial-chair-brushed-steel.jpg",
     Olive: "images/furniture/industrial-chair-olive.jpg",
   },
-
   "coffee-table": {
     "Natural Oak": "images/furniture/atelier-coffee-table-natural-oak.jpg",
     Walnut: "images/furniture/atelier-coffee-table-walnut.jpg",
     "Dark Espresso": "images/furniture/atelier-coffee-table-dark-espresso.jpg",
   },
-
   "travertine-table": {
     "Ivory Travertine": "images/furniture/travertine-side-table-ivory.jpg",
     "Beige Travertine": "images/furniture/travertine-side-table-beige.jpg",
     "Dark Stone": "images/furniture/travertine-side-table-dark-stone.jpg",
   },
-
   lighting: {
     "Brushed Brass": {
       "Natural Linen":
@@ -462,21 +453,18 @@ const productVariantImages = {
       Black: "images/furniture/arc-floor-lamp-chrome-black.jpg",
     },
   },
-
   "industrial-pendant": {
     "Matte Black": "images/furniture/industrial-pendant-light-matte-black.jpg",
     "Brushed Brass":
       "images/furniture/industrial-pendant-light-brushed-brass.jpg",
     "Aged Steel": "images/furniture/industrial-pendant-light-aged-steel.jpg",
   },
-
   "ceramic-vase": {
     Ivory: "images/furniture/organic-vase-ivory.jpg",
     Sand: "images/furniture/organic-vase-sand.jpg",
     Terracotta: "images/furniture/organic-vase-terracotta.jpg",
     Olive: "images/furniture/organic-vase-olive.jpg",
   },
-
   "abstract-sculpture": {
     "Ivory Stone": "images/furniture/abstract-sculpture-ivory-stone.jpg",
     Sandstone: "images/furniture/abstract-sculpture-sandstone.jpg",
@@ -507,6 +495,7 @@ const modalDescription = document.getElementById("modalDescription");
 const modalMaterial = document.getElementById("modalMaterial");
 const modalDimensions = document.getElementById("modalDimensions");
 const modalFavorite = document.getElementById("modalFavorite");
+const modalAddToCart = document.getElementById("modalAddToCart");
 
 const productCustomization = document.getElementById("productCustomization");
 const customizationOptions = document.getElementById("customizationOptions");
@@ -520,12 +509,129 @@ let currentFilter = "all";
 let showFavoritesOnly = false;
 let activeProduct = null;
 let previousFocus = null;
-
 let currentSelections = {};
 
 const favorites = new Set();
 
 const storageKey = "thelb-product-customizations";
+const cartStorageKey = "thelb-shopping-cart";
+
+/* =================================
+   PRICE HELPERS
+================================= */
+
+function getProductPrice(price) {
+  return Number(price.replace(/[^\d.-]/g, ""));
+}
+
+function formatPrice(price) {
+  return new Intl.NumberFormat("en-IE", {
+    style: "currency",
+    currency: "EUR",
+    maximumFractionDigits: 2,
+  }).format(price);
+}
+
+/* =================================
+   CART STORAGE
+================================= */
+
+function loadCart() {
+  try {
+    const cart = JSON.parse(localStorage.getItem(cartStorageKey));
+    return Array.isArray(cart) ? cart : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveCart(cart) {
+  try {
+    localStorage.setItem(cartStorageKey, JSON.stringify(cart));
+    updateCartCount();
+    return true;
+  } catch (error) {
+    console.error("Could not save cart:", error);
+    return false;
+  }
+}
+
+function updateCartCount() {
+  const cart = loadCart();
+  const count = cart.reduce(
+    (total, item) => total + (Number(item.quantity) || 0),
+    0,
+  );
+
+  document.querySelectorAll(".cart-count").forEach((element) => {
+    element.textContent = count;
+  });
+}
+
+/* =================================
+   ADD TO CART
+================================= */
+
+function addToCart(product, selections) {
+  const cart = loadCart();
+  const selectedOptions = { ...selections };
+
+  const existingItem = cart.find((item) => {
+    return (
+      item.productId === product.id &&
+      JSON.stringify(item.options) === JSON.stringify(selectedOptions)
+    );
+  });
+
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    cart.push({
+      cartId:
+        product.id +
+        "-" +
+        Date.now() +
+        "-" +
+        Math.random().toString(36).slice(2, 8),
+      productId: product.id,
+      name: product.name,
+      image: getImageForSelections(product, selectedOptions),
+      price: getProductPrice(product.price),
+      priceLabel: product.price,
+      quantity: 1,
+      options: selectedOptions,
+    });
+  }
+
+  if (!saveCart(cart)) {
+    alert("Your item could not be added. Please try again.");
+    return;
+  }
+
+  if (modalAddToCart && activeProduct?.id === product.id) {
+    const originalText = "Add to Cart";
+    modalAddToCart.textContent = "Added to Cart ✓";
+    modalAddToCart.disabled = true;
+
+    setTimeout(() => {
+      modalAddToCart.textContent = originalText;
+      modalAddToCart.disabled = false;
+    }, 1200);
+  }
+}
+
+function getImageForSelections(product, selections) {
+  let imagePath = productVariantImages[product.id];
+
+  if (!imagePath) return product.image;
+
+  for (const group of product.options) {
+    imagePath = imagePath?.[selections[group.name]];
+    if (!imagePath) return product.image;
+  }
+
+  return typeof imagePath === "string" ? imagePath : product.image;
+}
 
 /* =================================
    CUSTOMIZATION STORAGE
@@ -553,16 +659,13 @@ function getProductSelections(product) {
   const saved = loadAllCustomizations();
   const defaults = getDefaultSelections(product);
   const stored = saved[product.id] || {};
-
   const selections = { ...defaults };
 
   product.options.forEach((group) => {
     const savedValue = stored[group.name];
     const validValue = group.values.some(([value]) => value === savedValue);
 
-    if (validValue) {
-      selections[group.name] = savedValue;
-    }
+    if (validValue) selections[group.name] = savedValue;
   });
 
   return selections;
@@ -572,20 +675,15 @@ function saveProductSelections() {
   if (!activeProduct) return;
 
   const allCustomizations = loadAllCustomizations();
-
-  allCustomizations[activeProduct.id] = {
-    ...currentSelections,
-  };
+  allCustomizations[activeProduct.id] = { ...currentSelections };
 
   try {
     localStorage.setItem(storageKey, JSON.stringify(allCustomizations));
-
     customizationNote.textContent =
       "Your selected options have been saved for your design.";
   } catch (error) {
     customizationNote.textContent =
       "Your selection could not be saved in this browser.";
-
     console.error("Could not save customization:", error);
   }
 }
@@ -596,42 +694,19 @@ function saveProductSelections() {
 
 function getProductVariantImage() {
   if (!activeProduct) return "";
-
-  const productImages = productVariantImages[activeProduct.id];
-
-  if (!productImages) return activeProduct.image;
-
-  let imagePath = productImages;
-
-  // Follow each selected option to find its matching image.
-  for (const group of activeProduct.options) {
-    const selectedValue = currentSelections[group.name];
-
-    imagePath = imagePath?.[selectedValue];
-
-    if (!imagePath) {
-      return activeProduct.image;
-    }
-  }
-
-  return typeof imagePath === "string" ? imagePath : activeProduct.image;
+  return getImageForSelections(activeProduct, currentSelections);
 }
 
 function updateProductImage() {
   if (!activeProduct) return;
 
   const imagePath = getProductVariantImage();
-  const fallbackImage = activeProduct.image;
 
   modalImage.onerror = () => {
     modalImage.onerror = null;
-
-    if (modalImage.src !== new URL(fallbackImage, document.baseURI).href) {
-      modalImage.src = fallbackImage;
-
-      customizationNote.textContent =
-        "Your options are saved, but this variant photo could not be loaded. Check its filename.";
-    }
+    modalImage.src = activeProduct.image;
+    customizationNote.textContent =
+      "Your options are saved, but this variant photo could not be loaded. Check its filename.";
   };
 
   modalImage.src = imagePath;
@@ -662,43 +737,33 @@ function renderCustomization(product) {
           const isActive = value === selectedValue;
 
           return `
-            <button
-              type="button"
-              class="custom-option ${isActive ? "active" : ""}"
-              data-option-group="${groupIndex}"
-              data-option-value="${value}"
-              aria-pressed="${isActive}"
-              title="${value}"
-            >
-              <span
-                class="custom-option-swatch"
-                style="--swatch: ${swatch}"
-                aria-hidden="true"
-              ></span>
-              <span>${value}</span>
-            </button>
-          `;
+        <button
+          type="button"
+          class="custom-option ${isActive ? "active" : ""}"
+          data-option-group="${groupIndex}"
+          data-option-value="${value}"
+          aria-pressed="${isActive}"
+          title="${value}"
+        >
+          <span class="custom-option-swatch" style="--swatch: ${swatch}" aria-hidden="true"></span>
+          <span>${value}</span>
+        </button>
+      `;
         })
         .join("");
 
       return `
-        <div class="customization-section">
-          <h3>${group.name}</h3>
-          <p class="selected-option">${selectedValue}</p>
-          <div class="custom-options">
-            ${buttons}
-          </div>
-        </div>
-      `;
+      <div class="customization-section">
+        <h3>${group.name}</h3>
+        <p class="selected-option">${selectedValue}</p>
+        <div class="custom-options">${buttons}</div>
+      </div>
+    `;
     })
     .join("");
 
   updateMaterialDescription();
 }
-
-/* =================================
-   UPDATE PRODUCT DESCRIPTION
-================================= */
 
 function updateMaterialDescription() {
   if (!activeProduct) return;
@@ -737,47 +802,49 @@ function renderProducts() {
       const isFavorite = favorites.has(product.id);
 
       return `
-        <article class="product-card" data-product="${product.id}">
-          <div class="product-image">
-            <img
-              src="${product.image}"
-              alt="${product.name}"
-              data-details="${product.id}"
-              role="button"
-              tabindex="0"
-              aria-label="View details for ${product.name}"
-              loading="lazy"
-            />
+      <article class="product-card" data-product="${product.id}">
+        <div class="product-image">
+          <img
+            src="${product.image}"
+            alt="${product.name}"
+            data-details="${product.id}"
+            role="button"
+            tabindex="0"
+            aria-label="View details for ${product.name}"
+            loading="lazy"
+          />
 
-            <button
-              class="favorite-btn ${isFavorite ? "active" : ""}"
-              data-favorite="${product.id}"
-              aria-label="${isFavorite ? "Remove from" : "Add to"} favorites"
-              aria-pressed="${isFavorite}"
-            >
-              ${isFavorite ? "♥" : "♡"}
-            </button>
-          </div>
+          <button
+            class="favorite-btn ${isFavorite ? "active" : ""}"
+            data-favorite="${product.id}"
+            aria-label="${isFavorite ? "Remove from" : "Add to"} favorites"
+            aria-pressed="${isFavorite}"
+          >
+            ${isFavorite ? "♥" : "♡"}
+          </button>
+        </div>
 
-          <div class="product-info">
-            <p>${product.category.toUpperCase()}</p>
-            <h3>${product.name}</h3>
-            <span>${product.price}</span>
+        <div class="product-info">
+          <p>${product.category.toUpperCase()}</p>
+          <h3>${product.name}</h3>
+          <span>${product.price}</span>
 
-            <button
-              class="product-details-trigger"
-              data-details="${product.id}"
-            >
+          <div class="product-card-actions">
+            <button class="product-details-trigger" data-details="${product.id}">
               View Details
             </button>
+
+            <button class="card-add-to-cart" data-add-cart="${product.id}">
+              Add to Cart
+            </button>
           </div>
-        </article>
-      `;
+        </div>
+      </article>
+    `;
     })
     .join("");
 
   noResults.hidden = filteredProducts.length !== 0;
-
   updateFavoritesCount();
 }
 
@@ -811,7 +878,6 @@ function updateModalFavorite() {
   modalFavorite.textContent = isFavorite
     ? "♥ Added to Favorites"
     : "♡ Add to Favorites";
-
   modalFavorite.classList.toggle("active", isFavorite);
 }
 
@@ -821,14 +887,12 @@ function updateModalFavorite() {
 
 function openProductModal(productId, trigger) {
   const product = products.find((item) => item.id === productId);
-
   if (!product) return;
 
   activeProduct = product;
   previousFocus = trigger;
 
   modalImage.onerror = null;
-
   modalCategory.textContent = product.category.toUpperCase();
   modalTitle.textContent = product.name;
   modalPrice.textContent = product.price;
@@ -842,9 +906,11 @@ function openProductModal(productId, trigger) {
   updateProductImage();
   updateModalFavorite();
 
+  modalAddToCart.textContent = "Add to Cart";
+  modalAddToCart.disabled = false;
+
   productModal.classList.add("show");
   productModal.setAttribute("aria-hidden", "false");
-
   document.body.classList.add("modal-open");
 
   closeModal.focus();
@@ -853,7 +919,6 @@ function openProductModal(productId, trigger) {
 function hideProductModal() {
   productModal.classList.remove("show");
   productModal.setAttribute("aria-hidden", "true");
-
   document.body.classList.remove("modal-open");
 
   activeProduct = null;
@@ -866,23 +931,20 @@ function hideProductModal() {
 }
 
 /* =================================
-   PRODUCT CUSTOMIZATION EVENTS
+   CUSTOMIZATION EVENTS
 ================================= */
 
 productCustomization.addEventListener("click", (event) => {
   if (!activeProduct) return;
 
   const optionButton = event.target.closest(".custom-option");
-
   if (!optionButton) return;
 
   const groupIndex = Number(optionButton.dataset.optionGroup);
   const group = activeProduct.options[groupIndex];
-
   if (!group) return;
 
   const selectedValue = optionButton.dataset.optionValue;
-
   const validOption = group.values.some(([value]) => value === selectedValue);
 
   if (!validOption) return;
@@ -900,10 +962,31 @@ productCustomization.addEventListener("click", (event) => {
 
 productGrid.addEventListener("click", (event) => {
   const favoriteButton = event.target.closest("[data-favorite]");
+  const addButton = event.target.closest("[data-add-cart]");
   const detailsButton = event.target.closest("[data-details]");
 
   if (favoriteButton) {
     toggleFavorite(favoriteButton.dataset.favorite);
+    return;
+  }
+
+  if (addButton) {
+    const product = products.find(
+      (item) => item.id === addButton.dataset.addCart,
+    );
+    if (!product) return;
+
+    addToCart(product, getProductSelections(product));
+
+    const originalText = addButton.textContent;
+    addButton.textContent = "Added ✓";
+    addButton.disabled = true;
+
+    setTimeout(() => {
+      addButton.textContent = originalText;
+      addButton.disabled = false;
+    }, 1200);
+
     return;
   }
 
@@ -918,7 +1001,6 @@ productGrid.addEventListener("click", (event) => {
 
 productGrid.addEventListener("keydown", (event) => {
   const productImage = event.target.closest(".product-image img[data-details]");
-
   if (!productImage) return;
 
   if (event.key === "Enter" || event.key === " ") {
@@ -954,9 +1036,7 @@ searchInput.addEventListener("input", renderProducts);
 
 favoritesFilter.addEventListener("click", () => {
   showFavoritesOnly = !showFavoritesOnly;
-
   favoritesFilter.classList.toggle("active", showFavoritesOnly);
-
   renderProducts();
 });
 
@@ -966,8 +1046,12 @@ favoritesFilter.addEventListener("click", () => {
 
 modalFavorite.addEventListener("click", () => {
   if (!activeProduct) return;
-
   toggleFavorite(activeProduct.id);
+});
+
+modalAddToCart.addEventListener("click", () => {
+  if (!activeProduct) return;
+  addToCart(activeProduct, currentSelections);
 });
 
 closeModal.addEventListener("click", hideProductModal);
@@ -989,3 +1073,4 @@ document.addEventListener("keydown", (event) => {
 ================================= */
 
 renderProducts();
+updateCartCount();

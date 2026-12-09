@@ -1,140 +1,142 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>THELB | Our Designers</title>
 
-    <link rel="stylesheet" href="CSS/style.css"/>
-    <link rel="stylesheet" href="CSS/designers.css"/>
+    <link rel="stylesheet" href="CSS/style.css" />
+    <link rel="stylesheet" href="CSS/designers.css" />
 
-    <script src="JS/desgners.js" defer></script>
+    <!-- SUPABASE AND PAGE SCRIPTS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+      defer
+    ></script>
+    <script src="JS/supabase.js" defer></script>
+    <script src="JS/session.js" defer></script>
   </head>
-      
-        <body>
-            <header>
-                <nav>
-                    <a href="index.html" class="logo">THELB</a>
-                    
-                    <ul>
-                        <li><a href="index.html">Home </a></li>
-                        <li><a href="collection.html">Collection </a></li>
-                        <li><a href="design.html">Design Studio</a></li>
-                        <li><a href="designers.html">Designers </a></li>
 
-                    </ul>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <nav>
+        <a href="index.html" class="logo">THELB</a>
 
-                    <div class="nav-account"> 
-                        <a href="login.html">Login</a>
-                        <a href="register.html">Sign Up</a>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="collection.html">Collection</a></li>
+          <li><a href="design.html">Design Studio</a></li>
+          <li><a href="designers.html">Designers</a></li>
+        </ul>
 
-                    </div>
-                </nav>
-            </header>
+        <div class="nav-account" id="navAccount">
+          <a href="login.html">Login</a>
+          <a href="register.html">Sign Up</a>
+        </div>
+      </nav>
+    </header>
 
-            <main>
-                <section class="designers-hero">
-                    <div class="designers-hero-content">
-                        <p class="section-label">THE PEOPLE BEHIND THELB</p>
-                        <h1>Meet the minds behind beautiful spaces.</h1>
-                        
-                        <p>
-                            Every space tells a story.our designers bring together
-                            creativity,thoughful details and a passion for living well.
-                        </p>
-                    </div>
-                </section>
+    <main>
+      <!-- DESIGNERS HERO -->
+      <section class="designers-hero">
+        <div class="designers-hero-content">
+          <p class="section-label">THE PEOPLE BEHIND THELB</p>
 
-                <section class="designers-intro">
-                    <p class="section-label">OUR CREATIVE TEAM</p>
-                    <h2>Design begins with people.</h2>
-                    <p> 
-                        Our team approaches every project with curiosity and care,
-                        creating interiors that balance comfort,character and timeless
-                        design.
-                    </p>
-                   
-                </section>
+          <h1>Meet the minds behind beautiful spaces.</h1>
 
-                <section class="designers-grid-section">
-                    <div class="designers-grid">
+          <p>
+            Every space tells a story. Our designers bring together creativity,
+            thoughtful details and a passion for living well.
+          </p>
+        </div>
+      </section>
 
-                        <article class="designer-card">
-                            <img 
-                            src="images/designer-1.jpg" 
-                            alt="Interior designer portrait"
-                            />
+      <!-- DESIGNERS INTRODUCTION -->
+      <section class="designers-intro">
+        <p class="section-label">OUR CREATIVE TEAM</p>
 
-                            <div class="designer-info">
-                                <p class="designer-role">LEAD INTERIOR DESIGNER</p>
-                                <h3>Arta Krasniqi</h3>
-                                <p>
-                                    Focused on warm,balanced interiors and spaces that feel 
-                                    personal,welcoming and timeless.
-                                </p>
+        <h2>Design begins with people.</h2>
 
-                            </div>
+        <p>
+          Our team approaches every project with curiosity and care, creating
+          interiors that balance comfort, character and timeless design.
+        </p>
+      </section>
 
-                        </article>
+      <!-- DESIGNERS GRID -->
+      <section class="designers-grid-section">
+        <div class="designers-grid">
+          <article class="designer-card">
+            <img src="images/designer-1.jpg" alt="Interior designer portrait" />
 
-                        <article class="designer-card">
-                            <img 
-                            src="images/designer-2.jpg"
-                            alt="Interior designer portrait"
-                            />
-                            <div class="designer-info">
-                                <p class="designer-role">SPACE PLANNING SPECIALIST</p>
-                                <h3>Dren Gashi</h3>
-                                <p>
-                                    Passionante about functional layputs,thoughtful proportions
-                                    and making the most of every space.
-                                </p>
+            <div class="designer-info">
+              <p class="designer-role">LEAD INTERIOR DESIGNER</p>
 
-                            </div>
+              <h3>Arta Krasniqi</h3>
 
-                        </article>
+              <p>
+                Focused on warm, balanced interiors and spaces that feel
+                personal, welcoming and timeless.
+              </p>
+            </div>
+          </article>
 
-                        <article class="designer-card">
-                            <img
-                             src="images/designer-3.jpg" 
-                             alt="Interior designer portrait"
-                             />
+          <article class="designer-card">
+            <img src="images/designer-2.jpg" alt="Interior designer portrait" />
 
-                             <div class="designer-info">
-                                <p class="designer-role">MATERIALS & COLOUR DESIGNER</p>
-                                <h3>Elira Berisha</h3>
-                                <p>
-                                    Brings textures,natural materials and carefully selected
-                                    colours together to create harmonious interiors.
-                                </p>
+            <div class="designer-info">
+              <p class="designer-role">SPACE PLANNING SPECIALIST</p>
 
-                             </div>
+              <h3>Dren Gashi</h3>
 
-                        </article>
+              <p>
+                Passionate about functional layouts, thoughtful proportions and
+                making the most of every space.
+              </p>
+            </div>
+          </article>
 
-                    </div>
+          <article class="designer-card">
+            <img src="images/designer-3.jpg" alt="Interior designer portrait" />
 
-                </section>
+            <div class="designer-info">
+              <p class="designer-role">MATERIALS & COLOUR DESIGNER</p>
 
-                <section>
-                    <p class="section-label">LET'S CREATE TOGETHER</p>
-                    <h2>Your space deserves a thoughtful approach.</h2>
-                    <p>
-                       Have a project in mind? Get in touch with our team and take
-                       the first step towards a space that feels like yours.
-                    </p>
-                    <a href="consultation.html" class="designer-contact-link">
-                     Book a Consultation
-                    </a>
+              <h3>Elira Berisha</h3>
 
-                </section>
-            </main>
-           
-           
-            <footer>
-                 <p>THELB — The Essence of Living</p>
-                 <p>© 2026 THELB. All rights reserved.</p>
-            </footer>
-            
-        </body>
+              <p>
+                Brings textures, natural materials and carefully selected
+                colours together to create harmonious interiors.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section>
+        <p class="section-label">LET'S CREATE TOGETHER</p>
+
+        <h2>Your space deserves a thoughtful approach.</h2>
+
+        <p>
+          Have a project in mind? Get in touch with our team and take the first
+          step towards a space that feels like yours.
+        </p>
+
+        <a href="consultation.html" class="designer-contact-link">
+          Book a Consultation
+        </a>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>THELB — The Essence of Living</p>
+
+      <p>&copy; 2026 THELB. All rights reserved.</p>
+    </footer>
+  </body>
 </html>

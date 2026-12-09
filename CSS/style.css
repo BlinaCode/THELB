@@ -29,8 +29,9 @@ header {
 
 nav {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
+  gap: 35px;
 }
 
 .logo {
@@ -39,30 +40,107 @@ nav {
   letter-spacing: 3px;
   text-decoration: none;
   color: #292724;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 nav ul {
   display: flex;
   list-style: none;
   gap: 35px;
+  align-items: center;
 }
 
-nav ul li a,
-.nav-account a {
+nav ul li a {
   text-decoration: none;
   color: #51483f;
+  font-family: Arial, sans-serif;
   font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+  transition: color 0.3s;
+  white-space: nowrap;
+}
+
+nav ul li a:hover {
+  color: #a18d78;
+}
+
+/* =================================
+   CART & ACCOUNT NAVIGATION
+================================= */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-left: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+nav .nav-actions .cart-link,
+nav .nav-actions .cart-link:visited,
+nav .nav-actions .cart-link:active {
+  display: inline-block;
+  color: #51483f;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: normal;
+  text-decoration: none;
+  white-space: nowrap;
   transition: color 0.3s;
 }
 
-nav ul li a:hover,
-.nav-account a:hover {
+nav .nav-actions .cart-link:hover {
   color: #a18d78;
+  text-decoration: none;
 }
 
 .nav-account {
   display: flex;
-  gap: 20px;
+  align-items: center;
+  gap: 15px;
+  white-space: nowrap;
+}
+
+.nav-account a,
+.nav-logout {
+  color: #51483f;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-decoration: none;
+}
+
+.nav-welcome {
+  color: #77716a;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.nav-logout {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.3s;
+  white-space: nowrap;
+}
+
+.nav-account a:hover,
+.nav-logout:hover {
+  color: #a18d78;
+}
+
+.nav-logout:disabled {
+  opacity: 0.5;
+  cursor: wait;
 }
 
 /* =================================
@@ -387,9 +465,37 @@ footer {
    TABLET RESPONSIVE
 ================================= */
 
+@media (max-width: 1100px) {
+  header {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  nav {
+    gap: 20px;
+  }
+
+  nav ul {
+    gap: 18px;
+  }
+
+  .nav-actions {
+    gap: 14px;
+  }
+}
+
 @media (max-width: 900px) {
+  nav {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
   nav ul {
     gap: 15px;
+  }
+
+  .nav-actions {
+    margin-left: auto;
   }
 
   .hero {
@@ -428,6 +534,15 @@ footer {
     order: 3;
     width: 100%;
     flex-wrap: wrap;
+  }
+
+  .nav-actions {
+    gap: 22px;
+    margin-left: auto;
+  }
+
+  .nav-account {
+    gap: 10px;
   }
 
   .hero {

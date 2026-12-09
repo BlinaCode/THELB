@@ -1,197 +1,166 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8"/>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <title>THELB | Create Account</title>
+    <title>THELB | Create Account</title>
 
-        <link rel="stylesheet" href="CSS/style.css"/>
-        <link rel="stylesheet" href="CSS/forms.css"/>
-        <link rel="stylesheet" href="CSS/register.css"/>
+    <link rel="stylesheet" href="CSS/style.css" />
+    <link rel="stylesheet" href="CSS/forms.css" />
+    <link rel="stylesheet" href="CSS/register.css" />
 
-        <script src="JS/auth.js" defer></script>
-        <script src="JS/register.js" defer></script>
-    </head>
+    <!-- SUPABASE AND AUTHENTICATION SCRIPTS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+      defer
+    ></script>
+    <script src="JS/supabase.js" defer></script>
+    <script src="JS/session.js" defer></script>
+    <script src="JS/auth.js" defer></script>
+  </head>
 
-    <body>
-        <header>
-            <nav>
-                <a href="index.html" class="logo">THELB</a>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <nav>
+        <a href="index.html" class="logo">THELB</a>
 
-                <Ul>
-                    <li><a href="index.html" >Home</a></li>
-                    <li><a href="collection.html" >Collection</a></li>
-                    <li><a href="design.html" >Design Studio</a></li>
-                    <li><a href="designers.html" >Designers</a></li>
-                </Ul>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="collection.html">Collection</a></li>
+          <li><a href="design.html">Design Studio</a></li>
+          <li><a href="designers.html">Designers</a></li>
+        </ul>
 
-                <div class="nav-account">
-                    <a href="login.html">Login</a>
-                    <a href="register.html" >Sign Up</a>
+        <div class="nav-account" id="navAccount">
+          <a href="login.html">Login</a>
+          <a href="register.html">Sign Up</a>
+        </div>
+      </nav>
+    </header>
 
+    <!-- REGISTRATION -->
+    <main class="auth-page register-page">
+      <section class="auth-container">
+        <div class="auth-heading">
+          <p>JOIN THELB MEMBERS</p>
+          <h1>Create your account</h1>
+          <span>Start discovering spaces that feel like you.</span>
+        </div>
 
-                </div>
-                
-            </nav>
-        </header>
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input
+              type="text"
+              id="firstName"
+              name="firstName"
+              placeholder="Enter your first name"
+              required
+            />
+          </div>
 
-        <main class="auth-page register-page">
-            <section class="auth-container">
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input
+              type="text"
+              id="lastName"
+              name="lastName"
+              placeholder="Enter your last name"
+              required
+            />
+          </div>
 
-                <div class="auth-heading">
-                    <p>JOIN THELB MEMBERS</p>
+          <div class="form-group">
+            <label for="registerEmail">Email Address</label>
+            <input
+              type="email"
+              id="registerEmail"
+              name="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
 
-                    <h1>Create your account</h1>
+          <div class="form-group">
+            <label for="registerPassword">Password</label>
 
-                    <span>
-                        Start discovering spaces that feel liken you.
-                    </span>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="registerPassword"
+                name="password"
+                placeholder="Create a password"
+                minlength="8"
+                required
+              />
 
-                </div>
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="registerPassword"
+              >
+                Show
+              </button>
+            </div>
+          </div>
 
-                <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
 
-                    <div class="form-group">
-                        <label for="firstName">First Name</label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Confirm your password"
+                required
+              />
 
-                        <input 
-                        type="text"
-                        id="firstName"
-                        name="firstName"
-                        placeholder="Enter your first name"
-                        required
-                        />
+              <button
+                type="button"
+                class="toggle-password"
+                data-target="confirmPassword"
+              >
+                Show
+              </button>
+            </div>
+          </div>
 
-                    </div>
-                    <div class="form-group">
-                        <label for="lastName">Last Name</label>
+          <div class="form-group">
+            <label for="designInterest">Your Design Interest</label>
 
-                        <input 
-                        type="text"
-                        id="lastName"
-                        name="lastName"
-                        placeholder="Enter your last name"
-                        required
-                        />
+            <select name="designInterest" id="designInterest" required>
+              <option value="">Choose your interest</option>
+              <option value="living-room">Living Room Design</option>
+              <option value="bedroom">Bedroom Design</option>
+              <option value="materials">Materials and Colours</option>
+              <option value="full-home">Complete Home Design</option>
+            </select>
+          </div>
 
-                    </div>
+          <div class="terms-field">
+            <input type="checkbox" id="terms" name="terms" required />
+            <label for="terms"> I agree to the Terms and Conditions. </label>
+          </div>
 
-                    <div class="form-group">
-                        <label for="registerEmail">Email Address</label>
-                        
-                        <input
-                         type="email"
-                         id="registerEmail"
-                         name="email"
-                         placeholder="Enter your email"
-                         required
-                         />
+          <p class="auth-message" id="registerMessage" aria-live="polite"></p>
 
-                    </div>
+          <button type="submit" class="auth-submit">Create Account</button>
+        </form>
 
-                    <div class="form-group">
-                        <label for="registerPassword">Password</label>
+        <p class="auth-switch">
+          Already have an account?
+          <a href="login.html">Login here</a>
+        </p>
+      </section>
+    </main>
 
-                        <div class="password-wrapper">
-                            <input 
-                            type="password"
-                            id="registerPassword"
-                            name="password"
-                            placeholder="Create a password"
-                            minlength="8"
-                            required
-                            />
-
-                            <button
-                            type="button"
-                            class="toggle-password"
-                            data-target="registerPassword"
-                            >
-                             Show
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                    <div class="form-group">
-                        <label for="confirmPassword">Confirm Password</label>
-
-                        <div class="password-wrapper">
-                            <input 
-                            type="password"
-                            id="confirmPassword"
-                            name="confirmPassword"
-                            placeholder="Confirm your password"
-                            required
-                            />
-
-                            <button
-                            type="button"
-                            class="toggle-password"
-                            data-target="confirmPassword"
-                            >
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                    <div class="form-group">
-                        <label for="designInterest">Your Design Interest</label>
-
-                        <select name="designInterest" id="designInterest" required>
-                            <option value="">Choose your interest</option>
-                            <option value="living-room">Living Room Design</option>
-                            <option value="bedroom">Bedroom Design</option>
-                            <option value="materials">Materials and Colours</option>
-                            <option value="full-home">Complete Home Design</option>
-
-                        </select>
-
-                    </div>
-
-                    <div class="terms-field">
-                        <input 
-                        type="checkbox"
-                        id="terms"
-                        name="terms"
-                        required
-                        />
-
-                        <label for="terms">
-                            I agree to the Terms and Conditions.
-                        </label>
-
-                    </div>
-
-                    <p
-                    class="auth-message"
-                    id="registerMessage"
-                    aria-live="polite"
-
-                    ></p>
-
-                    <button type="submit" class="auth-submit">
-                        Create Account
-                    </button>
-                </form>
-
-                <p class="auth-switch">
-                    Already have an account?
-                    <a href="login.html">Login here</a>
-                </p>
-
-            </section>
-
-        </main>
-
-        <footer>
-            <p>THELB-The Essence of Living</p>
-            <p>© 2026 THELB. All rights reserved.</p>
-        </footer>
-    </body>
+    <!-- FOOTER -->
+    <footer>
+      <p>THELB — The Essence of Living</p>
+      <p>&copy; 2026 THELB. All rights reserved.</p>
+    </footer>
+  </body>
 </html>

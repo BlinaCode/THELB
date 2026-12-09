@@ -3,17 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <title>THELB | Collection</title>
 
     <link rel="stylesheet" href="CSS/style.css" />
     <link rel="stylesheet" href="CSS/collection.css" />
 
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+      defer
+    ></script>
+    <script src="JS/supabase.js" defer></script>
+    <script src="JS/session.js" defer></script>
     <script src="JS/collection.js" defer></script>
   </head>
 
   <body>
-    <!-- HEADER -->
     <header>
       <nav>
         <a href="index.html" class="logo">THELB</a>
@@ -25,26 +29,29 @@
           <li><a href="designers.html">Designers</a></li>
         </ul>
 
-        <div class="nav-account">
-          <a href="login.html">Login</a>
-          <a href="register.html">Sign Up</a>
+        <div class="nav-actions">
+          <a href="cart.html" class="cart-link">
+            Cart (<span class="cart-count">0</span>)
+          </a>
+
+          <div class="nav-account" id="navAccount">
+            <a href="login.html">Login</a>
+            <a href="register.html">Sign Up</a>
+          </div>
         </div>
       </nav>
     </header>
 
     <main>
-      <!-- COLLECTION HERO -->
       <section class="collection-hero">
         <p>THE THELB EDIT</p>
         <h1>Our Collection</h1>
-
         <span>
           Discover carefully selected pieces that bring character, comfort and
           timeless style into your home.
         </span>
       </section>
 
-      <!-- PRODUCT CATALOG -->
       <section class="catalog">
         <div class="catalog-heading">
           <div>
@@ -62,7 +69,6 @@
           </div>
         </div>
 
-        <!-- FILTERS -->
         <div class="filter-bar">
           <div class="category-filters">
             <button class="filter-btn active" data-filter="all">All</button>
@@ -78,7 +84,6 @@
           </button>
         </div>
 
-        <!-- DYNAMIC PRODUCT GRID -->
         <div class="product-grid" id="productGrid"></div>
 
         <p class="no-results" id="noResults" hidden>
@@ -86,7 +91,6 @@
         </p>
       </section>
 
-      <!-- PRODUCT DETAILS MODAL -->
       <div class="product-modal" id="productModal" aria-hidden="true">
         <div
           class="product-modal-content"
@@ -102,52 +106,47 @@
             &times;
           </button>
 
-          <!-- PRODUCT IMAGE -->
           <div class="modal-image">
             <img src="" alt="" id="modalImage" />
           </div>
 
-          <!-- PRODUCT INFORMATION -->
           <div class="modal-info">
             <p id="modalCategory"></p>
-
             <h2 id="modalTitle"></h2>
-
             <span class="modal-price" id="modalPrice"></span>
-
             <p class="modal-description" id="modalDescription"></p>
 
-            <!-- PRODUCT SPECIFICATIONS -->
             <div class="modal-specifications">
               <div>
                 <span>Material</span>
                 <p id="modalMaterial"></p>
               </div>
-
               <div>
                 <span>Dimensions</span>
                 <p id="modalDimensions"></p>
               </div>
             </div>
 
-            <!-- PRODUCT CUSTOMIZATION -->
             <div class="product-customization" id="productCustomization" hidden>
               <div id="customizationOptions"></div>
-
               <p class="customization-note" id="customizationNote">
                 Your selected options will be saved for your design.
               </p>
             </div>
 
-            <!-- FAVORITES -->
-            <button class="modal-favorite" id="modalFavorite">
-              ♡ Add to Favorites
-            </button>
+            <div class="modal-actions">
+              <button class="add-to-cart-btn" id="modalAddToCart">
+                Add to Cart
+              </button>
+
+              <button class="modal-favorite" id="modalFavorite">
+                ♡ Add to Favorites
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- CALL TO ACTION -->
       <section class="collection-cta">
         <p>MAKE IT YOURS</p>
         <h2>Every room starts with an idea.</h2>
@@ -155,7 +154,6 @@
       </section>
     </main>
 
-    <!-- FOOTER -->
     <footer>
       <p>THELB — The Essence of Living</p>
       <p>© 2026 THELB. All rights reserved.</p>

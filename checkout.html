@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>THELB | Checkout</title>
+
+    <link rel="stylesheet" href="CSS/style.css" />
+    <link rel="stylesheet" href="CSS/checkout.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="JS/supabase.js" defer></script>
+    <script src="JS/session.js" defer></script>
+    <script src="JS/checkout.js" defer></script>
+  </head>
+
+  <body>
+    <header>
+      <nav>
+        <a href="index.html" class="logo">THELB</a>
+
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="collection.html">Collection</a></li>
+          <li><a href="design.html">Design Studio</a></li>
+          <li><a href="designers.html">Designers</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="cart.html" class="cart-link">
+            Cart (<span class="cart-count">0</span>)
+          </a>
+
+          <div class="nav-account" id="navAccount">
+            <a href="login.html">Login</a>
+            <a href="register.html">Sign Up</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="checkout-page">
+      <div class="checkout-heading">
+        <p class="checkout-eyebrow">THELB / YOUR ORDER</p>
+        <h1>Checkout</h1>
+        <p>Complete your details to place your order.</p>
+      </div>
+
+      <div class="checkout-layout">
+        <section class="checkout-form-section">
+          <form id="checkoutForm">
+            <div class="checkout-section">
+              <h2>Contact Information</h2>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Your email address"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="checkout-section">
+              <h2>Delivery Information</h2>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName">First Name</label>
+                  <input
+                    type="text"
+                    id="firstName"
+                    name="firstName"
+                    placeholder="First name"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="lastName">Last Name</label>
+                  <input
+                    type="text"
+                    id="lastName"
+                    name="lastName"
+                    placeholder="Last name"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="address">Street Address</label>
+                <input
+                  type="text"
+                  id="address"
+                  name="address"
+                  placeholder="Street and house number"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="city">City</label>
+                  <input
+                    type="text"
+                    id="city"
+                    name="city"
+                    placeholder="City"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="postalCode">Postal Code</label>
+                  <input
+                    type="text"
+                    id="postalCode"
+                    name="postalCode"
+                    placeholder="Postal code"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="country">Country</label>
+                <input
+                  type="text"
+                  id="country"
+                  name="country"
+                  placeholder="Country"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="Phone number"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="checkout-section">
+              <h2>Payment Method</h2>
+              <div class="payment-options">
+                <label class="payment-option selected">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="cash_on_delivery"
+                    checked
+                  />
+
+                  <span class="payment-option-content">
+                    <strong>Cash on Delivery</strong>
+                    <small>Pay when your order arrives.</small>
+                  </span>
+
+                  <span class="payment-status">Available</span>
+                </label>
+
+                <label class="payment-option disabled">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="card"
+                    disabled
+                  />
+
+                  <span class="payment-option-content">
+                    <strong>Credit / Debit Card</strong>
+                    <small>Visa and Mastercard</small>
+                  </span>
+
+                  <span class="payment-status">Coming Soon</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="place-order-button">
+              Place Order
+            </button>
+          </form>
+        </section>
+
+        <aside class="order-summary">
+          <h2>Your Order</h2>
+
+          <div id="checkoutItems"></div>
+
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span id="checkoutSubtotal">€0.00</span>
+          </div>
+
+          <div class="summary-line">
+            <span>Delivery</span>
+            <span>Free</span>
+          </div>
+
+          <div class="summary-total">
+            <span>Total</span>
+            <span id="checkoutTotal">€0.00</span>
+          </div>
+
+          <a href="cart.html" class="back-to-cart"> Return to Cart </a>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

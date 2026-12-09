@@ -9,10 +9,18 @@
     <link rel="stylesheet" href="CSS/style.css" />
     <link rel="stylesheet" href="CSS/forms.css" />
 
+    <!-- SUPABASE AND AUTHENTICATION SCRIPTS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+      defer
+    ></script>
+    <script src="JS/supabase.js" defer></script>
+    <script src="JS/session.js" defer></script>
     <script src="JS/auth.js" defer></script>
   </head>
 
   <body>
+    <!-- HEADER -->
     <header>
       <nav>
         <a href="index.html" class="logo">THELB</a>
@@ -24,27 +32,25 @@
           <li><a href="designers.html">Designers</a></li>
         </ul>
 
-        <div class="nav-account">
+        <div class="nav-account" id="navAccount">
           <a href="login.html">Login</a>
           <a href="register.html">Sign Up</a>
         </div>
       </nav>
     </header>
 
+    <!-- LOGIN -->
     <main class="auth-page">
       <section class="auth-container">
         <div class="auth-heading">
           <p>THELB MEMBERS</p>
-
           <h1>Welcome back</h1>
-
-          <span> Sign in to continue exploring your space. </span>
+          <span>Sign in to continue exploring your space.</span>
         </div>
 
         <form id="loginForm">
           <div class="form-group">
             <label for="email">Email Address</label>
-
             <input
               type="email"
               id="email"
@@ -78,7 +84,7 @@
 
           <button type="submit" class="auth-submit">Login</button>
 
-          <p class="auth-message" id="authMessage"></p>
+          <p class="auth-message" id="authMessage" aria-live="polite"></p>
         </form>
 
         <p class="auth-switch">
@@ -88,9 +94,10 @@
       </section>
     </main>
 
+    <!-- FOOTER -->
     <footer>
       <p>THELB — The Essence of Living</p>
-      <p>© 2026 THELB. All rights reserved.</p>
+      <p>&copy; 2026 THELB. All rights reserved.</p>
     </footer>
   </body>
 </html>
