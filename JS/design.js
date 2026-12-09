@@ -1,7 +1,6 @@
-
-// =========================================
-// THELB - DESIGN STUDIO
-// =========================================
+  // =========================================
+ // THELB - DESIGN STUDIO
+ // =========================================
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -19,7 +18,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const previewArea = document.getElementById("previewArea");
 
     const previewStatus = document.querySelector(".preview-status");
-
     const colourButtons = document.querySelectorAll(".colour-choice");
 
     const roomSize = document.getElementById("roomSize");
@@ -28,11 +26,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const budgetResult = document.getElementById("budgetResult");
     const budgetMessage = document.getElementById("budgetMessage");
 
+    const roomPhoto = document.getElementById("roomPhoto");
+    const uploadNote = document.querySelector(".upload-note");
 
     // ROOM IMAGES
 
     const roomImages = {
-
         living: "images/home/living-room.jpg",
         bedroom: "images/home/bedroom.jpg",
         dining: "images/home/dining-room.jpg",
@@ -43,9 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
         kids: "images/home/bedroom.jpg",
         hallway: "images/home/living-room.jpg",
         guest: "images/home/bedroom.jpg"
-
     };
-
 
     // FURNITURE IMAGES
 
@@ -103,7 +100,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     };
 
-
     // STYLE FILTERS
 
     const styleFilters = {
@@ -120,7 +116,6 @@ document.addEventListener("DOMContentLoaded", function () {
         bohemian: "saturate(1.25) contrast(1.04)"
 
     };
-
 
     // COLOUR FILTERS
 
@@ -139,12 +134,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
     };
 
+    // MATERIAL FILTERS
+
+    const materialFilters = {
+
+        wood: "sepia(0.20) saturate(1.12)",
+        marble: "brightness(1.08) contrast(1.05)",
+        linen: "brightness(1.06) saturate(0.85)",
+        stone: "grayscale(0.15) contrast(1.08)",
+        boucle: "brightness(1.10) saturate(0.90)",
+        velvet: "contrast(1.15) saturate(1.10)",
+        leather: "sepia(0.12) contrast(1.12)",
+        brass: "sepia(0.25) saturate(1.20)",
+        ceramic: "brightness(1.04) saturate(0.95)"
+
+    };
 
     let selectedColour = null;
     let uploadedRoomPhoto = null;
 
-
-    // COMBINE STYLE AND COLOUR
+    // UPDATE ROOM APPEARANCE
 
     function updateRoomAppearance() {
 
@@ -154,17 +163,26 @@ document.addEventListener("DOMContentLoaded", function () {
             ? interiorStyle.value
             : "";
 
+        const selectedMaterial = material
+            ? material.value
+            : "";
+
         const styleFilter = styleFilters[selectedStyle] || "";
 
         const colourFilter = selectedColour
             ? colourFilters[selectedColour.toLowerCase()] || ""
             : "";
 
-        roomPreview.style.filter =
-            [styleFilter, colourFilter].filter(Boolean).join(" ") || "none";
+        const materialFilter =
+            materialFilters[selectedMaterial] || "";
+
+        roomPreview.style.filter = [
+            styleFilter,
+            colourFilter,
+            materialFilter
+        ].filter(Boolean).join(" ") || "none";
 
     }
-
 
     // ROOM TYPE
 
@@ -188,12 +206,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 roomPreview.alt =
                     selectedOption.text + " interior design";
 
+                updateRoomAppearance();
+
             }
 
         });
 
     }
-
 
     // INTERIOR STYLE
 
@@ -213,7 +232,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     }
-
 
     // COLOUR PALETTE
 
@@ -246,7 +264,6 @@ document.addEventListener("DOMContentLoaded", function () {
             if (previewArea && selectedColour) {
 
                 previewArea.style.backgroundColor = selectedColour;
-
                 previewArea.style.borderColor = selectedColour;
 
             }
@@ -256,7 +273,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     });
-
 
     // MATERIAL
 
@@ -274,10 +290,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
             }
 
+            updateRoomAppearance();
+
         });
 
     }
-
 
     // MULTIPLE FURNITURE SELECTION
 
@@ -289,7 +306,6 @@ document.addEventListener("DOMContentLoaded", function () {
         "selectedFurnitureList"
     );
 
-
     function updateFurniturePreview() {
 
         const selectedItems = Array.from(furnitureCheckboxes)
@@ -298,9 +314,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
         if (selectedFurnitureList) {
-
             selectedFurnitureList.innerHTML = "";
-
         }
 
         selectedItems.forEach(function (checkbox) {
@@ -314,7 +328,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 const tag = document.createElement("span");
 
                 tag.className = "selected-furniture-item";
-
                 tag.textContent = item.name;
 
                 selectedFurnitureList.appendChild(tag);
@@ -322,7 +335,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
         });
-
 
         if (selectedItems.length > 0) {
 
@@ -332,7 +344,6 @@ document.addEventListener("DOMContentLoaded", function () {
             if (furniturePreview && firstItem) {
 
                 furniturePreview.src = firstItem.image;
-
                 furniturePreview.alt = firstItem.name;
 
             }
@@ -356,15 +367,12 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             if (furnitureName) {
-
                 furnitureName.textContent = "Oslo Sofa";
-
             }
 
         }
 
     }
-
 
     furnitureCheckboxes.forEach(function (checkbox) {
 
@@ -372,8 +380,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-
-    // INDEPENDENT BUDGET AND ROOM SIZE
+    // BUDGET AND ROOM SIZE
 
     function updateBudget() {
 
@@ -401,28 +408,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-
     if (roomSize) {
-
         roomSize.addEventListener("input", updateBudget);
-
     }
 
     if (roomBudget) {
-
         roomBudget.addEventListener("input", updateBudget);
-
     }
 
     updateBudget();
 
-
     // UPLOAD PERSONAL ROOM PHOTO
-
-    const roomPhoto = document.getElementById("roomPhoto");
-
-    const uploadNote = document.querySelector(".upload-note");
-
 
     if (roomPhoto && roomPreview) {
 
@@ -435,28 +431,22 @@ document.addEventListener("DOMContentLoaded", function () {
             if (!file.type.startsWith("image/")) {
 
                 if (uploadNote) {
-
                     uploadNote.textContent =
                         "Please select a valid image.";
-
                 }
 
                 roomPhoto.value = "";
-
                 return;
 
             }
 
             if (uploadedRoomPhoto) {
-
                 URL.revokeObjectURL(uploadedRoomPhoto);
-
             }
 
             uploadedRoomPhoto = URL.createObjectURL(file);
 
             roomPreview.src = uploadedRoomPhoto;
-
             roomPreview.alt = "Your uploaded room photograph";
 
             if (uploadNote) {
@@ -470,7 +460,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+    // INITIAL PREVIEW
+
+    updateRoomAppearance();
+    updateFurniturePreview();
+
 });
+
 
 
 
