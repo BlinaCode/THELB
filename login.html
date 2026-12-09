@@ -9,7 +9,6 @@
     <link rel="stylesheet" href="CSS/style.css" />
     <link rel="stylesheet" href="CSS/forms.css" />
 
-    <!-- SUPABASE AND AUTHENTICATION SCRIPTS -->
     <script
       src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
       defer
@@ -19,12 +18,12 @@
     <script src="JS/auth.js" defer></script>
   </head>
 
-  <body>
+  <body class="auth-page">
     <!-- HEADER -->
-    <header>
-      <nav class="auth-nav">
-        <a href="index.html" class="logo">THELB</a>
+    <header class="auth-nav">
+      <a href="index.html" class="logo">THELB</a>
 
+      <nav>
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="collection.html">Collection</a></li>
@@ -32,16 +31,17 @@
       </nav>
     </header>
 
-    <!-- LOGIN -->
-    <main class="auth-page">
-      <section class="auth-container">
+    <!-- LOGIN SECTION -->
+    <main class="auth-container">
+      <section class="auth-card">
         <div class="auth-heading">
-          <p>THELB MEMBERS</p>
+          <p class="auth-eyebrow">THELB MEMBERS</p>
           <h1>Welcome back</h1>
-          <span>Sign in to continue exploring your space.</span>
+          <p>Sign in to continue exploring your space.</p>
         </div>
 
         <form id="loginForm">
+          <!-- EMAIL -->
           <div class="form-group">
             <label for="email">Email Address</label>
             <input
@@ -49,10 +49,12 @@
               id="email"
               name="email"
               placeholder="Enter your email"
+              autocomplete="email"
               required
             />
           </div>
 
+          <!-- PASSWORD -->
           <div class="form-group">
             <label for="password">Password</label>
 
@@ -62,6 +64,7 @@
                 id="password"
                 name="password"
                 placeholder="Enter your password"
+                autocomplete="current-password"
                 required
               />
 
@@ -73,13 +76,21 @@
                 Show
               </button>
             </div>
+
+            <!-- FORGOT PASSWORD -->
+            <div class="forgot-password">
+              <a href="forgot-password.html">Forgot Password?</a>
+            </div>
           </div>
 
-          <button type="submit" class="auth-submit">Login</button>
+          <!-- MESSAGE -->
+          <p id="authMessage" class="auth-message" aria-live="polite"></p>
 
-          <p class="auth-message" id="authMessage" aria-live="polite"></p>
+          <!-- LOGIN BUTTON -->
+          <button type="submit" class="auth-submit">Login</button>
         </form>
 
+        <!-- REGISTER LINK -->
         <p class="auth-switch">
           Don't have an account?
           <a href="register.html">Create an account</a>
@@ -88,9 +99,8 @@
     </main>
 
     <!-- FOOTER -->
-    <footer>
+    <footer class="auth-footer">
       <p>THELB — The Essence of Living</p>
-      <p>&copy; 2026 THELB. All rights reserved.</p>
     </footer>
   </body>
 </html>
