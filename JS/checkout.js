@@ -10,6 +10,9 @@ const checkoutTotal = document.getElementById("checkoutTotal");
 const checkoutForm = document.getElementById("checkoutForm");
 const placeOrderButton = document.querySelector(".place-order-button");
 
+const cardDemoPanel = document.getElementById("cardDemoPanel");
+const paymentOptions = document.querySelectorAll('input[name="paymentMethod"]');
+
 // ========================================
 // CART STORAGE
 // ========================================
@@ -56,16 +59,27 @@ function updateCartCount() {
 // PAYMENT METHOD SELECTION
 // ========================================
 
-const paymentOptions = document.querySelectorAll('input[name="paymentMethod"]');
+function updatePaymentSelection() {
+  paymentOptions.forEach((option) => {
+    const label = option.closest(".payment-option");
+
+    label.classList.toggle("selected", option.checked);
+  });
+
+  const selectedPayment = document.querySelector(
+    'input[name="paymentMethod"]:checked',
+  );
+
+  if (cardDemoPanel) {
+    cardDemoPanel.hidden = selectedPayment?.value !== "card";
+  }
+
+  placeOrderButton.textContent =
+    selectedPayment?.value === "card" ? "Complete Demo Payment" : "Place Order";
+}
 
 paymentOptions.forEach((option) => {
-  option.addEventListener("change", () => {
-    document.querySelectorAll(".payment-option").forEach((label) => {
-      label.classList.remove("selected");
-    });
-
-    option.closest(".payment-option").classList.add("selected");
-  });
+  option.addEventListener("change", updatePaymentSelection);
 });
 
 // ========================================
@@ -79,11 +93,11 @@ function renderCheckout() {
 
   if (cart.length === 0) {
     checkoutItems.innerHTML = `
-            <p class="empty-checkout">
-                Your cart is empty.
-                <a href="collection.html">Explore our collection</a>
-            </p>
-        `;
+      <p class="empty-checkout">
+        Your cart is empty.
+        <a href="collection.html">Explore our collection</a>
+      </p>
+    `;
 
     checkoutSubtotal.textContent = formatPrice(0);
     checkoutTotal.textContent = formatPrice(0);
@@ -137,7 +151,64 @@ function renderCheckout() {
   checkoutTotal.textContent = formatPrice(subtotal);
 
   placeOrderButton.disabled = false;
-  placeOrderButton.textContent = "Place Order";
+
+  updatePaymentSelection();
+}
+
+// ========================================
+// ORDER CONFIRMATION
+// ========================================
+
+function showOrderConfirmation(customer, total, paymentMethod) {
+  checkoutForm.innerHTML = `
+    <div class="order-confirmation">
+
+      <p class="checkout-eyebrow">
+        THELB / ORDER CONFIRMED
+      </p>
+
+      <h2>Thank you, ${escapeHTML(customer.firstName)}.</h2>
+
+      <p>
+        Your demonstration order has been placed successfully.
+      </p>
+
+      <p>
+        Delivery details:
+        <strong>
+          ${escapeHTML(customer.address)},
+          ${escapeHTML(customer.city)},
+          ${escapeHTML(customer.country)}
+        </strong>
+      </p>
+
+      <p>
+        Email:
+        <strong>${escapeHTML(customer.email)}</strong>
+      </p>
+
+      <p>
+        Payment Method:
+        <strong>${escapeHTML(paymentMethod)}</strong>
+      </p>
+
+      <h3>Order Total: ${formatPrice(total)}</h3>
+
+      <p class="confirmation-note">
+        This is a demonstration order. No real order has
+        been submitted and no payment has been collected.
+      </p>
+
+      <a href="collection.html" class="continue-shopping">
+        Continue Shopping
+      </a>
+
+    </div>
+  `;
+
+  localStorage.removeItem(CART_KEY);
+
+  updateCartCount();
 }
 
 // ========================================
@@ -167,11 +238,6 @@ checkoutForm.addEventListener("submit", function (event) {
     return;
   }
 
-  if (selectedPayment.value !== "cash_on_delivery") {
-    alert("Online card payments are not available yet.");
-    return;
-  }
-
   const formData = new FormData(checkoutForm);
 
   const customer = {
@@ -186,63 +252,19 @@ checkoutForm.addEventListener("submit", function (event) {
   };
 
   const total = cart.reduce((sum, item) => {
-    return sum + Number(item.price) * Number(item.quantity);
+    return sum + (Number(item.price) || 0) * (Number(item.quantity) || 0);
   }, 0);
 
-  const paymentMethod = "Cash on Delivery";
+  let paymentMethod;
 
-  // ========================================
-  // DEMONSTRATION ORDER CONFIRMATION
-  // ========================================
+  if (selectedPayment.value === "card") {
+    // Simulated payment only. No real transaction occurs.
+    paymentMethod = "Card Payment (Demo)";
+  } else {
+    paymentMethod = "Cash on Delivery";
+  }
 
-  checkoutForm.innerHTML = `
-        <div class="order-confirmation">
-
-            <p class="checkout-eyebrow">
-                THELB / ORDER CONFIRMED
-            </p>
-
-            <h2>Thank you, ${escapeHTML(customer.firstName)}.</h2>
-
-            <p>
-                Your demonstration order has been placed successfully.
-            </p>
-
-            <p>
-                Delivery details:
-                <strong>${escapeHTML(customer.address)},
-                ${escapeHTML(customer.city)},
-                ${escapeHTML(customer.country)}</strong>
-            </p>
-
-            <p>
-                Email:
-                <strong>${escapeHTML(customer.email)}</strong>
-            </p>
-
-            <p>
-                Payment Method:
-                <strong>${paymentMethod}</strong>
-            </p>
-
-            <h3>Order Total: ${formatPrice(total)}</h3>
-
-            <p class="confirmation-note">
-                This is a demonstration order. No real order has
-                been submitted and no payment has been collected.
-            </p>
-
-            <a href="collection.html" class="continue-shopping">
-                Continue Shopping
-            </a>
-
-        </div>
-    `;
-
-  localStorage.removeItem(CART_KEY);
-
-  updateCartCount();
-  renderCheckout();
+  showOrderConfirmation(customer, total, paymentMethod);
 });
 
 // ========================================
@@ -269,3 +291,4 @@ function escapeHTML(value) {
 
 renderCheckout();
 updateCartCount();
+updatePaymentSelection();

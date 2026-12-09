@@ -16,6 +16,7 @@
   </head>
 
   <body>
+    <!-- HEADER -->
     <header>
       <nav>
         <a href="index.html" class="logo">THELB</a>
@@ -40,6 +41,7 @@
       </nav>
     </header>
 
+    <!-- CHECKOUT -->
     <main class="checkout-page">
       <div class="checkout-heading">
         <p class="checkout-eyebrow">THELB / YOUR ORDER</p>
@@ -48,8 +50,10 @@
       </div>
 
       <div class="checkout-layout">
+        <!-- CHECKOUT FORM -->
         <section class="checkout-form-section">
           <form id="checkoutForm">
+            <!-- CONTACT INFORMATION -->
             <div class="checkout-section">
               <h2>Contact Information</h2>
 
@@ -65,6 +69,7 @@
               </div>
             </div>
 
+            <!-- DELIVERY INFORMATION -->
             <div class="checkout-section">
               <h2>Delivery Information</h2>
 
@@ -150,9 +155,12 @@
               </div>
             </div>
 
+            <!-- PAYMENT METHOD -->
             <div class="checkout-section">
               <h2>Payment Method</h2>
+
               <div class="payment-options">
+                <!-- CASH ON DELIVERY -->
                 <label class="payment-option selected">
                   <input
                     type="radio"
@@ -169,30 +177,58 @@
                   <span class="payment-status">Available</span>
                 </label>
 
-                <label class="payment-option disabled">
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    value="card"
-                    disabled
-                  />
+                <!-- CARD PAYMENT -->
+                <label class="payment-option">
+                  <input type="radio" name="paymentMethod" value="card" />
 
                   <span class="payment-option-content">
                     <strong>Credit / Debit Card</strong>
                     <small>Visa and Mastercard</small>
                   </span>
 
-                  <span class="payment-status">Coming Soon</span>
+                  <span class="payment-status">Demo</span>
                 </label>
+              </div>
+
+              <!-- DEMO CARD PANEL -->
+              <div class="payment-demo-panel" id="cardDemoPanel" hidden>
+                <div class="payment-demo-heading">
+                  <h3>Card Payment</h3>
+                  <p>Experience our simulated card payment process.</p>
+                </div>
+
+                <!-- DEMO CARD PREVIEW -->
+                <div class="demo-card">
+                  <div class="demo-card-top">
+                    <span class="demo-card-brand">THELB</span>
+                    <span class="demo-card-type">CARD</span>
+                  </div>
+
+                  <div class="demo-card-number">
+                    •••• &nbsp; •••• &nbsp; •••• &nbsp; 4242
+                  </div>
+
+                  <div class="demo-card-bottom">
+                    <span class="demo-card-label">DEMO CARD</span>
+                    <span>TEST ONLY</span>
+                  </div>
+                </div>
+
+                <div class="demo-payment-note">
+                  <strong>Demo payment only.</strong>
+                  No real card details are requested, stored or charged.
+                </div>
               </div>
             </div>
 
+            <!-- SUBMIT -->
             <button type="submit" class="place-order-button">
               Place Order
             </button>
           </form>
         </section>
 
+        <!-- ORDER SUMMARY -->
         <aside class="order-summary">
           <h2>Your Order</h2>
 
