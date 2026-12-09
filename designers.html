@@ -16,6 +16,7 @@
     ></script>
     <script src="JS/supabase.js" defer></script>
     <script src="JS/session.js" defer></script>
+    <script src="JS/designers.js" defer></script>
   </head>
 
   <body>
@@ -68,6 +69,7 @@
       <!-- DESIGNERS GRID -->
       <section class="designers-grid-section">
         <div class="designers-grid">
+          <!-- DESIGNER 1 -->
           <article class="designer-card">
             <img src="images/designer-1.jpg" alt="Interior designer portrait" />
 
@@ -80,9 +82,18 @@
                 Focused on warm, balanced interiors and spaces that feel
                 personal, welcoming and timeless.
               </p>
+
+              <button
+                class="designer-chat-button"
+                type="button"
+                data-designer="Arta Krasniqi"
+              >
+                CONTACT DESIGNER
+              </button>
             </div>
           </article>
 
+          <!-- DESIGNER 2 -->
           <article class="designer-card">
             <img src="images/designer-2.jpg" alt="Interior designer portrait" />
 
@@ -95,9 +106,18 @@
                 Passionate about functional layouts, thoughtful proportions and
                 making the most of every space.
               </p>
+
+              <button
+                class="designer-chat-button"
+                type="button"
+                data-designer="Dren Gashi"
+              >
+                CONTACT DESIGNER
+              </button>
             </div>
           </article>
 
+          <!-- DESIGNER 3 -->
           <article class="designer-card">
             <img src="images/designer-3.jpg" alt="Interior designer portrait" />
 
@@ -110,13 +130,21 @@
                 Brings textures, natural materials and carefully selected
                 colours together to create harmonious interiors.
               </p>
+
+              <button
+                class="designer-chat-button"
+                type="button"
+                data-designer="Elira Berisha"
+              >
+                CONTACT DESIGNER
+              </button>
             </div>
           </article>
         </div>
       </section>
 
       <!-- CONTACT SECTION -->
-      <section>
+      <section class="designers-contact">
         <p class="section-label">LET'S CREATE TOGETHER</p>
 
         <h2>Your space deserves a thoughtful approach.</h2>
@@ -132,10 +160,61 @@
       </section>
     </main>
 
+    <!-- DESIGNER CHAT WINDOW -->
+    <div
+      class="designer-chat-window"
+      id="designerChatWindow"
+      role="dialog"
+      aria-label="Contact designer"
+      aria-modal="false"
+      hidden
+    >
+      <div class="designer-chat-header">
+        <div>
+          <p class="chat-small-label">THELB DESIGN STUDIO</p>
+          <h3 class="chat-designer-name" id="chatDesignerName">
+            Contact Designer
+          </h3>
+          <span class="chat-status">Available for enquiries</span>
+        </div>
+
+        <button
+          class="chat-close"
+          id="chatClose"
+          type="button"
+          aria-label="Close chat"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div
+        class="designer-chat-messages"
+        id="designerChatMessages"
+        aria-live="polite"
+      ></div>
+
+      <form class="designer-chat-form" id="designerChatForm">
+        <input
+          class="designer-chat-input"
+          id="designerChatInput"
+          type="text"
+          placeholder="Write your message..."
+          aria-label="Your message"
+          required
+        />
+
+        <button class="designer-chat-send" type="submit">Send</button>
+      </form>
+
+      <p class="chat-demo-note">
+        Demo chat — messages are not sent to a real designer.
+      </p>
+    </div>
+
     <!-- FOOTER -->
     <footer>
       <p>THELB — The Essence of Living</p>
-
       <p>&copy; 2026 THELB. All rights reserved.</p>
     </footer>
   </body>

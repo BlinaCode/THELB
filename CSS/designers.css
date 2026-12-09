@@ -1,3 +1,9 @@
+/* ========================================
+   THELB DESIGNERS
+======================================== */
+
+/* Designers Hero */
+
 .designers-hero {
   min-height: 420px;
   display: flex;
@@ -36,6 +42,8 @@
   line-height: 1.8;
 }
 
+/* Designers Intro */
+
 .designers-intro {
   max-width: 720px;
   margin: 0 auto;
@@ -58,6 +66,8 @@
   font-size: 14px;
   line-height: 1.8;
 }
+
+/* Designers Grid */
 
 .designers-grid-section {
   padding: 35px 7% 90px;
@@ -86,6 +96,16 @@
   object-fit: cover;
 }
 
+/* Adjust Designer Portraits */
+
+.designer-card:nth-child(1) img {
+  object-position: center 25%;
+}
+
+.designer-card:nth-child(3) img {
+  object-position: center 25%;
+}
+
 .designer-info {
   padding: 25px 24px 30px;
 }
@@ -111,6 +131,8 @@
   line-height: 1.8;
 }
 
+/* Designers Contact */
+
 .designers-contact {
   padding: 85px 20px;
   background-color: #e7ded2;
@@ -129,7 +151,7 @@
 
 .designer-contact-link {
   display: inline-block;
-  padding: 15px 28 px;
+  padding: 15px 28px;
   background-color: #51483f;
   color: #ffffff;
   text-decoration: none;
@@ -142,7 +164,170 @@
   background-color: #292724;
 }
 
-/*responsive design*/
+/* Contact Designer Button */
+
+.designer-chat-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 11px 22px;
+  background-color: #493b30;
+  color: #f7f1e9;
+  border: 1px solid #493b30;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.designer-chat-button:hover {
+  background-color: transparent;
+  color: #493b30;
+  transform: translateY(-2px);
+}
+
+/* Designer Chat Window */
+
+.designer-chat-window {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 1000;
+  width: 360px;
+  max-width: calc(100vw - 30px);
+  height: 480px;
+  max-height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  background-color: #f8f4ee;
+  border: 1px solid #d8cbbb;
+  box-shadow: 0 8px 35px rgba(50, 40, 30, 0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.designer-chat-window[hidden] {
+  display: none;
+}
+
+/* Chat Header */
+
+.designer-chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  background-color: #493b30;
+  color: #f7f1e9;
+}
+
+.chat-small-label {
+  margin: 0 0 5px;
+  color: #d5c3ae;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.chat-designer-name {
+  margin: 0 0 4px;
+  color: #fffaf3;
+  font-size: 18px;
+}
+
+.chat-status {
+  color: #d5c3ae;
+  font-size: 11px;
+}
+
+.chat-close {
+  background: none;
+  border: none;
+  color: #fffaf3;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* Chat Messages */
+
+.designer-chat-messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.chat-message {
+  max-width: 85%;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.chat-message.designer {
+  align-self: flex-start;
+  background-color: #e9e0d5;
+  color: #493b30;
+}
+
+.chat-message.client {
+  align-self: flex-end;
+  background-color: #493b30;
+  color: #fffaf3;
+}
+
+/* Chat Form */
+
+.designer-chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #ded3c7;
+  background-color: #fffdf9;
+}
+
+.designer-chat-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #d8cbbb;
+  outline: none;
+  background-color: #fffdf9;
+  color: #493b30;
+  font-size: 13px;
+}
+
+.designer-chat-input:focus {
+  border-color: #92775f;
+}
+
+.designer-chat-send {
+  padding: 10px 15px;
+  border: none;
+  background-color: #493b30;
+  color: #fffaf3;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.designer-chat-send:hover {
+  background-color: #6d5745;
+}
+
+.chat-demo-note {
+  margin: 0;
+  padding: 7px;
+  background-color: #fffdf9;
+  color: #897b6d;
+  text-align: center;
+  font-size: 10px;
+}
+
+/* Responsive Design */
+
 @media (max-width: 850px) {
   .designers-grid {
     flex-wrap: wrap;
@@ -192,5 +377,14 @@
 
   .designers-contact {
     padding: 65px 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .designer-chat-window {
+    right: 10px;
+    bottom: 10px;
+    width: calc(100vw - 20px);
+    height: 440px;
   }
 }
