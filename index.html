@@ -1,23 +1,241 @@
-<header>
-  <nav>
-    <a href="index.html" class="logo">THELB</a>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="collection.html">Collection</a></li>
-      <li><a href="design.html">Design Studio</a></li>
-      <li><a href="designers.html">Designers</a></li>
-    </ul>
+    <title>THELB | The Essence of Living</title>
 
-    <div class="nav-actions">
-      <a href="cart.html" class="cart-link">
-        Cart (<span class="cart-count">0</span>)
-      </a>
+    <link rel="stylesheet" href="CSS/style.css" />
+    <script src="JS/slider.js" defer></script>
+  </head>
 
-      <div class="nav-account" id="navAccount">
-        <a href="login.html">Login</a>
-        <a href="register.html">Sign Up</a>
-      </div>
-    </div>
-  </nav>
-</header>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <nav>
+        <a href="index.html" class="logo">THELB</a>
+
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="collection.html">Collection</a></li>
+          <li><a href="design.html">Design Studio</a></li>
+          <li><a href="designers.html">Designers</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="cart.html" class="cart-link">
+            Cart (<span class="cart-count">0</span>)
+          </a>
+
+          <div class="nav-account" id="navAccount">
+            <a href="login.html">Login</a>
+            <a href="register.html">Sign Up</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <div class="hero-content">
+          <p class="hero-label">THE ART OF LIVING</p>
+
+          <h1>Your Space.<br />Your Signature.</h1>
+
+          <p class="hero-description">
+            Discover timeless furniture, thoughtful materials and inspiring
+            interiors designed around you.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="collection.html" class="btn-primary">
+              Explore Collection
+            </a>
+
+            <a href="design.html" class="btn-secondary"> Design Your Space </a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img
+            src="images/home/hero.jpg"
+            alt="Elegant contemporary living room"
+          />
+        </div>
+      </section>
+
+      <!-- FEATURED COLLECTIONS / EXPLORE ROOMS -->
+      <section class="featured">
+        <div class="section-heading">
+          <p>CURATED FOR YOUR HOME</p>
+
+          <h2>Explore Every Space</h2>
+
+          <span>
+            Thoughtfully selected pieces for every corner of your life. From
+            quiet corners to welcoming spaces, discover inspiration for every
+            room in your home.
+          </span>
+        </div>
+
+        <div class="collection-grid">
+          <!-- LIVING ROOM -->
+          <article class="collection-card">
+            <img
+              src="images/home/living-room.jpg"
+              alt="Contemporary living room"
+            />
+
+            <div class="collection-info">
+              <h3>Living Room</h3>
+              <a href="collection.html">Explore Collection →</a>
+            </div>
+          </article>
+
+          <!-- BEDROOM -->
+          <article class="collection-card">
+            <img src="images/home/bedroom.jpg" alt="Elegant bedroom" />
+
+            <div class="collection-info">
+              <h3>Bedroom</h3>
+              <a href="collection.html">Explore Collection →</a>
+            </div>
+          </article>
+
+          <!-- DINING ROOM -->
+          <article class="collection-card">
+            <img src="images/home/dining-room.jpg" alt="Modern dining room" />
+
+            <div class="collection-info">
+              <h3>Dining Room</h3>
+              <a href="design.html">Explore Space →</a>
+            </div>
+          </article>
+
+          <!-- KITCHEN -->
+          <article class="collection-card">
+            <img src="images/home/kitchen.jpg" alt="Contemporary kitchen" />
+
+            <div class="collection-info">
+              <h3>Kitchen</h3>
+              <a href="design.html">Explore Space →</a>
+            </div>
+          </article>
+
+          <!-- BATHROOM -->
+          <article class="collection-card">
+            <img src="images/home/bathroom.jpg" alt="Modern bathroom" />
+
+            <div class="collection-info">
+              <h3>Bathroom</h3>
+              <a href="design.html">Explore Space →</a>
+            </div>
+          </article>
+
+          <!-- HOME OFFICE -->
+          <article class="collection-card">
+            <img src="images/home/home-office.jpg" alt="Stylish home office" />
+
+            <div class="collection-info">
+              <h3>Home Office</h3>
+              <a href="design.html">Explore Space →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- INTERIOR INSPIRATION SLIDER -->
+      <section class="inspiration">
+        <div class="section-heading">
+          <p>FIND YOUR INSPIRATION</p>
+
+          <h2>Spaces That Tell Stories</h2>
+
+          <span>
+            Discover interiors that inspire a different way of living.
+          </span>
+        </div>
+
+        <div class="slider">
+          <!-- SLIDE 1 -->
+          <div class="slide active">
+            <img
+              src="images/home/inspiration-1.jpg"
+              alt="Modern minimalist living room"
+            />
+
+            <div class="slide-caption">
+              <h3>Modern Simplicity</h3>
+              <p>Where simplicity meets comfort.</p>
+            </div>
+          </div>
+
+          <!-- SLIDE 2 -->
+          <div class="slide">
+            <img
+              src="images/home/inspiration-2.jpg"
+              alt="Warm contemporary interior"
+            />
+
+            <div class="slide-caption">
+              <h3>Timeless Elegance</h3>
+              <p>Interiors designed to last.</p>
+            </div>
+          </div>
+
+          <!-- SLIDE 3 -->
+          <div class="slide">
+            <img
+              src="images/home/inspiration-3.jpg"
+              alt="Contemporary luxury interior"
+            />
+
+            <div class="slide-caption">
+              <h3>Natural Harmony</h3>
+              <p>Inspired by textures and nature.</p>
+            </div>
+          </div>
+
+          <!-- SLIDER BUTTONS -->
+          <button
+            class="slider-btn prev"
+            id="prevBtn"
+            aria-label="Previous slide"
+          >
+            &#10094;
+          </button>
+
+          <button class="slider-btn next" id="nextBtn" aria-label="Next slide">
+            &#10095;
+          </button>
+
+          <!-- SLIDER DOTS -->
+          <div class="slider-dots">
+            <button class="dot active" aria-label="Go to slide 1"></button>
+
+            <button class="dot" aria-label="Go to slide 2"></button>
+
+            <button class="dot" aria-label="Go to slide 3"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALL TO ACTION -->
+      <section class="home-cta">
+        <p>YOUR HOME, YOUR VISION</p>
+
+        <h2>Ready to create something beautiful?</h2>
+
+        <a href="design.html" class="btn-primary"> Start Designing </a>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>THELB — The Essence of Living</p>
+      <p>© 2026 THELB. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
