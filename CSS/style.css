@@ -516,6 +516,16 @@ footer {
   }
 }
 
+/* AUTHENTICATION PAGE NAVIGATION */
+
+.auth-nav {
+  justify-content: space-between;
+}
+
+.auth-nav ul {
+  margin-left: auto;
+}
+
 /* =================================
    MOBILE RESPONSIVE
 ================================= */
