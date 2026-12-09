@@ -213,3 +213,19 @@
     white-space: nowrap;
   }
 }
+/* ========================================
+   AUTHENTICATION DESCRIPTION
+======================================== */
+
+.auth-heading span {
+  display: block;
+  max-width: 340px;
+  margin: 14px auto 0;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: normal;
+  line-height: 1.8;
+  letter-spacing: 0.15px;
+  color: #9a9187;
+  text-align: center;
+}
