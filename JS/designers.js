@@ -50,54 +50,17 @@ const conversations = {};
 
 
 
-// Create the chat window
-const chatWindow = document.createElement("section");
-chatWindow.className = "designer-chat-window";
-chatWindow.setAttribute("aria-label", "Designer chat");
-chatWindow.hidden = true;
+// Use the existing chat window from HTML
+const chatWindow = document.getElementById("designerChatWindow");
 
-chatWindow.innerHTML = `
-    <div class="designer-chat-header">
-        <div>
-            <p class="chat-small-label">THELB MESSAGES</p>
-            <h3 class="chat-designer-name">Designer</h3>
-            <span class="chat-status">Available to help</span>
-        </div>
-
-        <button type="button" class="chat-close" aria-label="Close chat">
-            &times;
-        </button>
-    </div>
-
-    <div class="designer-chat-messages" aria-live="polite"></div>
-
-    <form class="designer-chat-form">
-        <input
-            type="text"
-            class="designer-chat-input"
-            placeholder="Write your message..."
-            aria-label="Write your message"
-            required
-        >
-        <button type="submit" class="designer-chat-send">
-            Send
-        </button>
-    </form>
-
-    <p class="chat-demo-note">
-        Demonstration chat – replies are automated.
-    </p>
-`;
-
-document.body.appendChild(chatWindow);
-
-const chatName = chatWindow.querySelector(".chat-designer-name");
-const chatMessages = chatWindow.querySelector(".designer-chat-messages");
-const chatForm = chatWindow.querySelector(".designer-chat-form");
-const chatInput = chatWindow.querySelector(".designer-chat-input");
-const closeChat = chatWindow.querySelector(".chat-close");
+const chatName = document.getElementById("chatDesignerName");
+const chatMessages = document.getElementById("designerChatMessages");
+const chatForm = document.getElementById("designerChatForm");
+const chatInput = document.getElementById("designerChatInput");
+const closeChat = document.getElementById("chatClose");
 
 let activeDesignerIndex = null;
+
 
 // Add a message to the chat
 function addChatMessage(text, sender) {
@@ -134,6 +97,21 @@ function openDesignerChat(index) {
     chatWindow.hidden = false;
     chatInput.focus();
 }
+// Connect designer buttons to the chat window
+const designerChatButtons = document.querySelectorAll(".designer-chat-button");
+
+designerChatButtons.forEach((button) => {
+    button.addEventListener("click", function () {
+        const designerIndex = designers.findIndex(
+            (designer) => designer.name === this.dataset.designer
+        );
+
+        if (designerIndex !== -1) {
+            openDesignerChat(designerIndex);
+        }
+    });
+});
+
 
 // Send a message and receive an automatic reply
 chatForm.addEventListener("submit", function (event) {
