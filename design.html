@@ -477,6 +477,100 @@
         </div>
       </section>
 
+      <!-- STYLE QUIZ -->
+      <section class="style-quiz-section" id="style-quiz">
+        <div class="quiz-heading">
+          <p class="studio-label">DISCOVER YOUR INTERIOR IDENTITY</p>
+          <h2>Find Your Interior Style</h2>
+          <p>
+            Answer three simple questions and discover the interior style
+            that best reflects your taste.
+          </p>
+        </div>
+
+        <form id="styleQuizForm" class="style-quiz">
+          <div class="quiz-question">
+            <label for="quizStyle">1. Which interior style attracts you most?</label>
+            <select id="quizStyle" required>
+              <option value="">Choose your preferred style</option>
+              <option value="Japandi">Japandi</option>
+              <option value="Scandinavian">Scandinavian</option>
+              <option value="Minimalist">Minimalist</option>
+              <option value="Luxury">Luxury</option>
+              <option value="Modern">Modern</option>
+              <option value="Bohemian">Bohemian</option>
+            </select>
+          </div>
+
+          <div class="quiz-question">
+            <label for="quizRoom">2. Which room would you like to transform?</label>
+            <select id="quizRoom" required>
+              <option value="">Choose a room</option>
+              <option value="Living Room">Living Room</option>
+              <option value="Bedroom">Bedroom</option>
+              <option value="Dining Room">Dining Room</option>
+              <option value="Kitchen">Kitchen</option>
+              <option value="Home Office">Home Office</option>
+            </select>
+          </div>
+
+          <div class="quiz-question">
+            <label for="quizBudget">3. What is your approximate budget?</label>
+            <select id="quizBudget" required>
+              <option value="">Choose your budget</option>
+              <option value="Under €500">Under €500</option>
+              <option value="€500 – €1,500">€500 – €1,500</option>
+              <option value="€1,500 – €3,000">€1,500 – €3,000</option>
+              <option value="Over €3,000">Over €3,000</option>
+            </select>
+          </div>
+
+          <button type="submit" class="quiz-submit-button">
+            DISCOVER MY STYLE
+          </button>
+        </form>
+
+        <div id="quizResult" class="quiz-result" hidden>
+          <p class="studio-label">YOUR PERSONAL STYLE MATCH</p>
+          <h3 id="quizResultTitle"></h3>
+          <p id="quizResultDescription"></p>
+          <div id="quizRecommendations"></div>
+
+          <button type="button" id="saveQuizResult" class="quiz-save-button">
+            SAVE TO MY MOODBOARD
+          </button>
+        </div>
+      </section>
+
+      <!-- MY MOODBOARD -->
+      <section class="moodboard-section" id="my-moodboard">
+        <div class="moodboard-heading">
+          <p class="studio-label">YOUR PERSONAL DESIGN COLLECTION</p>
+          <h2>My Moodboard</h2>
+          <p>
+            Keep your favourite design ideas together and create a collection
+            that reflects your vision.
+          </p>
+        </div>
+
+        <div class="moodboard-actions">
+          <button type="button" id="saveCurrentDesign" class="moodboard-save-button">
+            + SAVE CURRENT DESIGN
+          </button>
+        </div>
+
+        <div id="moodboardItems" class="moodboard-items">
+          <p class="moodboard-empty">
+            Your moodboard is empty. Save a design or a style recommendation
+            to get started.
+          </p>
+        </div>
+
+        <button type="button" id="clearMoodboard" class="moodboard-clear-button">
+          CLEAR MOODBOARD
+        </button>
+      </section>
+
       <!-- PERSONAL PHOTO UPLOAD -->
       <section class="photo-section">
         <div class="photo-content">
