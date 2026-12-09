@@ -48,26 +48,7 @@ const designers = [
 // Keep a separate conversation for each designer
 const conversations = {};
 
-// Create a contact button for every designer
-designerCards.forEach((card, index) => {
-    const designer = designers[index];
 
-    if (!designer) return;
-
-    const info = card.querySelector(".designer-info");
-    if (!info) return;
-
-    const contactButton = document.createElement("button");
-    contactButton.type = "button";
-    contactButton.className = "designer-chat-button";
-    contactButton.textContent = `CONTACT ${designer.name.split(" ")[0]}`;
-
-    info.appendChild(contactButton);
-
-    contactButton.addEventListener("click", () => {
-        openDesignerChat(index);
-    });
-});
 
 // Create the chat window
 const chatWindow = document.createElement("section");
